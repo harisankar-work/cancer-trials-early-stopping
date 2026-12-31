@@ -14,9 +14,10 @@ function clear(svg, w, h) { svg.replaceChildren(); svg.setAttribute("viewBox", `
 
 /* 1. One hundred real trials */
 const stage = $(".stage"), lanesSvg = $("#lanes"), T = D.trials, LAST = Math.ceil(Math.max(...T.map(t => t.years)));
-const isStopped = t => t.status !== "completed", isSlow = t => t.reasons.includes("slow recruitment");
+const isStopped = t => t.status !== "completed", isPicked = t => t.reasons.includes(reason), calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const shuffled = T.map((_, i) => i);
 const grouped = [...shuffled].sort((a, b) => isStopped(T[b]) - isStopped(T[a]) || T[b].years - T[a].years);
+let reason = "slow recruitment", clock = null, playing = 0;
 let step = 0, order = shuffled, lanes = [], size = {}, current = null, guess = 50;
 
 function drawLanes() {
@@ -30,7 +31,7 @@ function drawLanes() {
     el("text", { x: size.x(y) + (y ? 0 : -6), y: 13, "text-anchor": y ? "middle" : "start" }, lanesSvg, y ? `${y} years` : "Start");
   }
   lanes = T.map((t, i) => {
-    const g = el("g", { class: `lane ${isStopped(t) ? "stopped" : "completed"} ${t.status}${isSlow(t) ? " slow" : ""}` }, lanesSvg);
+    const g = el("g", { class: `lane ${isStopped(t) ? "stopped" : "completed"} ${t.status}${isPicked(t) ? " picked" : ""}` }, lanesSvg);
     const x0 = size.x(0), x1 = size.x(t.years), r = Math.min(3, size.gap * .42);
     if (t.status === "withdrawn") el("circle", { cx: x0, cy: 0, r }, g);
     else {
@@ -40,6 +41,7 @@ function drawLanes() {
     }
     return g;
   });
+  el("line", { id: "now", y1: 20, y2: h }, lanesSvg);
   const count = T.filter(isStopped).length;
   for (const [text, row, css] of [[`Stopped early: ${count}`, 2.6, "is-stopped"], [`Completed: ${T.length - count}`, T.length - 1, ""]])
     el("text", { class: "group-name " + css, x: w - 8, y: size.top + row * size.gap, "text-anchor": "end" }, lanesSvg, text);
@@ -55,6 +57,7 @@ function place() {
 }
 function setStep(n) {
   if (n === step) return;
+  if (n !== 1) setClock(null);
   step = n; stage.dataset.step = n; order = n ? grouped : shuffled; place();
   if (current !== null) show(current);
 }
@@ -79,7 +82,7 @@ const pick = e => {
 lanesSvg.addEventListener("pointermove", pick); lanesSvg.addEventListener("pointerdown", pick);
 const move = by => {
   // Move among the trials this step is about.
-  const pool = order.filter(i => step === 2 ? T[i].status === "withdrawn" : step === 3 ? isSlow(T[i]) : true);
+  const pool = order.filter(i => step === 2 ? T[i].status === "withdrawn" : step === 3 ? isPicked(T[i]) : true);
   const at = pool.indexOf(current);
   show(pool[at < 0 ? 0 : (at + by + pool.length) % pool.length]);
 };
@@ -89,8 +92,58 @@ slider.oninput = () => { guess = +slider.value; $("#guess-out").textContent = gu
 $("#reveal").onclick = () => {
   const real = T.filter(isStopped).length, off = guess - real;
   $("#feedback").textContent = `You guessed ${guess}. ` + (off === 0 ? "Exactly right." : Math.abs(off) <= 5 ? "Very close." : off > 0 ? "Fewer than you thought." : "More than you thought.");
-  $("#answer").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: innerWidth > 820 ? "center" : "start" });
+  $("#answer").scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: innerWidth > 820 ? "center" : "start" });
 };
+
+// The clock. null means it is off and every line is shown in full.
+const clockSlider = $("#clock"), playButton = $("#play");
+clockSlider.max = clockSlider.value = LAST;
+function setClock(years) {
+  if (years === null) { stopClock(); clockSlider.value = LAST; $("#clock-text").textContent = ""; }
+  if (years === null && clock === null) return;
+  clock = years; stage.classList.toggle("timing", years !== null);
+  let over = 0, early = 0;
+  lanes.forEach((g, i) => {
+    const t = T[i], done = years === null || t.years <= years, run = g.querySelector(".run");
+    g.classList.toggle("over", done);
+    if (run) { run.style.animation = "none"; run.style.transform = done ? "" : `scaleX(${years / t.years})`; }
+    if (done) { over++; early += isStopped(t); }
+  });
+  if (years === null) return;
+  const x = size.x(years); $("#now").setAttribute("x1", x); $("#now").setAttribute("x2", x);
+  clockSlider.value = years; clockSlider.setAttribute("aria-valuetext", years.toFixed(1) + " years");
+  $("#clock-text").textContent = `After ${years.toFixed(1)} years, ${early} had stopped early, ${over - early} were completed and ${T.length - over} were still running.`;
+}
+function stopClock() { cancelAnimationFrame(playing); playing = 0; playButton.textContent = "Play"; }
+playButton.onclick = () => {
+  if (playing) return stopClock();
+  let years = clock === null || clock >= LAST ? 0 : clock, before = null;
+  playButton.textContent = "Pause";
+  const tick = now => {
+    if (before === null) before = now;
+    const passed = now - before;
+    if (!calm() || passed > 700) { years = Math.min(LAST, years + (calm() ? 1 : passed / 1000 * 1.5)); before = now; setClock(years); }
+    if (years >= LAST) stopClock(); else playing = requestAnimationFrame(tick);
+  };
+  setClock(years); playing = requestAnimationFrame(tick);
+};
+clockSlider.oninput = () => { stopClock(); setClock(+clockSlider.value); };
+
+// Light up the trials that gave one reason.
+const stoppedCount = T.filter(isStopped).length;
+for (const [name] of D.reasons.all) {
+  const n = T.filter(t => t.reasons.includes(name)).length;
+  if (!n) continue;
+  const label = document.createElement("label"), input = document.createElement("input"), span = document.createElement("span");
+  Object.assign(input, { type: "radio", name: "reason", value: name, checked: name === reason });
+  span.textContent = cap(name); label.append(input, span); $("#reason-choice").append(label);
+  input.onchange = () => { reason = name; lanes.forEach((g, i) => g.classList.toggle("picked", isPicked(T[i]))); reasonText(); move(0); };
+}
+function reasonText() {
+  const n = T.filter(isPicked).length, share = D.reasons.all.find(r => r[0] === reason)[1];
+  $("#reason-text").textContent = `${cap(reason)}: ${n} of these ${stoppedCount}, and ${pct(share)} of all stopped trials.`;
+}
+reasonText();
 const steps = [...document.querySelectorAll(".step")];
 function onScroll() {
   const phone = innerWidth <= 820, mark = innerHeight * (phone ? .8 : .55);
@@ -130,7 +183,27 @@ function drawReasons() {
 }
 document.querySelectorAll("[name=cut]").forEach(r => r.onchange = () => { cut = r.value; drawReasons(); });
 
-/* 3. Compare groups */
+/* 3. Every trial as a dot */
+const dotsSvg = $("#dots"), ALL = D.cube.reduce((a, c) => a + c[3], 0);
+function drawDots(n, k) {
+  const w = dotsSvg.clientWidth, h = dotsSvg.clientHeight;
+  if (!w || !h) return;
+  let gap = Math.sqrt(w * h / ALL);
+  while (Math.floor(w / gap) * Math.floor(h / gap) < ALL) gap *= .998;
+  const across = Math.floor(w / gap);
+  dotsSvg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  const g = dotsSvg.querySelector("g") || el("g", {}, dotsSvg);
+  g.replaceChildren();
+  // Under 30 trials the outcome is not coloured, because the share would mislead.
+  const parts = n < 30 ? [["d-few", 0, n], ["d-rest", n, ALL]] : [["d-stop", 0, k], ["d-done", k, n], ["d-rest", n, ALL]];
+  for (const [css, from, to] of parts) {
+    let d = "";
+    for (let i = from; i < to; i++) d += `M${((i % across + .5) * gap).toFixed(1)} ${((Math.floor(i / across) + .5) * gap).toFixed(1)}h0`;
+    if (d) el("path", { class: css, d, "stroke-width": (gap * .68).toFixed(2) }, g);
+  }
+}
+
+/* Compare groups */
 const groupSvg = $("#group"), selects = ["phase", "sponsor", "cancer"].map(k => $("#pick-" + k));
 selects.forEach((s, i) => { D.levels[i].forEach((n, k) => s.add(new Option(n, k))); s.onchange = drawGroup; });
 function wilson(k, n) {
@@ -148,11 +221,13 @@ function drawGroup() {
     el("rect", { id: "band", class: "move", y: 52, height: 30, x: 0, fill: "var(--violet)", opacity: .28 }, groupSvg);
     el("line", { x1: x(D.overall), x2: x(D.overall), y1: 26, y2: 100, stroke: "var(--ink)", "stroke-width": 2 }, groupSvg);
     el("text", { class: "strong", x: x(D.overall), y: 18, "text-anchor": "middle" }, groupSvg, `All trials ${pct(D.overall)}`);
-    el("circle", { id: "dot", class: "move", cy: 67, cx: 0, r: 10, fill: "var(--violet)", stroke: "#fff", "stroke-width": 2 }, groupSvg);
+    el("circle", { id: "dot", class: "move", cy: 67, cx: 0, r: 10, fill: "var(--violet)", stroke: "var(--paper)", "stroke-width": 2 }, groupSvg);
   }
   const want = selects.map(s => s.value === "" ? null : +s.value);
   let n = 0, k = 0;
   for (const c of D.cube) if (want.every((v, i) => v === null || c[i] === v)) { n += c[3]; k += c[4]; }
+  const key = [n, k, dotsSvg.clientWidth, dotsSvg.clientHeight].join();
+  if (dotsSvg.dataset.key !== key) { dotsSvg.dataset.key = key; drawDots(n, k); }
   const enough = n >= 30, [low, high] = n ? wilson(k, n) : [0, 0];
   $("#band").style.opacity = $("#dot").style.opacity = enough ? "" : 0;
   if (enough) {
@@ -162,6 +237,11 @@ function drawGroup() {
     : !enough ? `Only ${n} finished ${n === 1 ? "trial matches" : "trials match"}. That is too few to show a share, so choose a broader group.`
     : `${pct(k / n)} of ${num(n)} trials stopped early. The 95% interval is ${pct(low)} to ${pct(high)}.`;
 }
+$("#surprise").onclick = () => {
+  // Any mix with at least 30 trials, so there is always a share to show.
+  const big = D.cube.filter(c => c[3] >= 30), c = big[Math.floor(Math.random() * big.length)];
+  selects.forEach((s, i) => s.value = c[i]); drawGroup();
+};
 $("#clear").onclick = () => { selects.forEach(s => s.value = ""); drawGroup(); };
 
 /* 4. Riskiest trials first */
@@ -179,7 +259,7 @@ function drawRisk() {
     el("text", { class: "strong", x: w - 16, y: y(D.testBase) + 20, "text-anchor": "end" }, riskSvg, `Average ${pct(D.testBase)}`);
     el("polyline", { points: D.risk.map(r => `${x(r[0])},${y(r[2] / r[1])}`).join(" "), fill: "none", stroke: "var(--stop)", "stroke-width": 3, "stroke-linejoin": "round" }, riskSvg);
     el("line", { id: "risk-line", stroke: "var(--stop)", "stroke-width": 1.5, y1: 20, y2: 244 }, riskSvg);
-    el("circle", { id: "risk-dot", r: 9, fill: "var(--stop)", stroke: "#fff", "stroke-width": 2 }, riskSvg);
+    el("circle", { id: "risk-dot", r: 9, fill: "var(--stop)", stroke: "var(--paper)", "stroke-width": 2 }, riskSvg);
   }
   const [, n, k] = D.risk.find(r => r[0] === at);
   $("#risk-line").setAttribute("x1", x(at)); $("#risk-line").setAttribute("x2", x(at));
@@ -194,10 +274,21 @@ riskSvg.addEventListener("pointermove", e => {
   if (v >= 5 && v <= 100 && v !== +risk.value) { risk.value = v; drawRisk(); }
 });
 
+/* Dark mode: follows the device until the visitor chooses. */
+const themeButton = $("#theme"), root = document.documentElement;
+const label = () => { themeButton.querySelector("span").textContent = root.dataset.theme === "dark" ? "Light mode" : "Dark mode"; };
+themeButton.onclick = () => {
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  const apply = () => { root.dataset.theme = next; label(); };
+  try { localStorage.setItem("theme", next); } catch (e) { /* the choice just is not remembered */ }
+  if (document.startViewTransition && !calm()) document.startViewTransition(apply); else apply();
+};
+label();
+
 let width = 0, height = 0;
 function drawAll() {
   const w = lanesSvg.clientWidth, h = lanesSvg.clientHeight;
-  if (w !== width || Math.abs(h - height) > 1) { width = w; height = h; drawLanes(); }
+  if (w !== width || Math.abs(h - height) > 1) { width = w; height = h; drawLanes(); if (clock !== null) setClock(clock); }
   drawReasons(); drawGroup(); drawRisk(); onScroll();
 }
 drawAll();

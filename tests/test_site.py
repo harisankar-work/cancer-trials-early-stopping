@@ -93,7 +93,7 @@ def test_page_loads_nothing_from_elsewhere():
     assert not re.search(r"<iframe|<form|https?://(?!clinicaltrials\.gov/|github\.com/harisankar-work/cancer-trials-early-stopping\b)", h)
     assert re.findall(r'<script src="(.*?)"', h) == ["data.js", "app.js"]
     code = (SITE / "app.js").read_text(encoding="utf-8")
-    assert not re.search(r"fetch\(|XMLHttp|localStorage|cookie|innerHTML|import\s", code)
+    assert not re.search(r"fetch\(|XMLHttp|cookie|innerHTML|import\s", code)
     assert set(re.findall(r"https?://[^\"/]+", code)) == {"http://www.w3.org", "https://clinicaltrials.gov"}
     for f in re.findall(r'(?:src|href)="([^":#]+)"', h):
         assert (SITE / f).exists(), f

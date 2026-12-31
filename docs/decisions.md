@@ -67,6 +67,9 @@
 
 - **100 real trials open the page**, drawn like a swimmer plot. They are a random sample with the same mix of outcomes as the full data (`src/site_sample.py`). Percentages always come from the full data.
 - **Line lengths use actual end dates.** Finished trials without one could not be picked. Withdrawn trials have no length, since nobody had joined.
+- **The clock puts every trial on the same start day**, so it shows time since each trial began, not calendar dates.
+- **The dots show all 16,109 finished trials.** They are drawn from saved group counts, so a dot has no name attached.
+- **Dark mode follows the device** until the visitor chooses. Its colours were checked separately for colour blindness.
 - **No libraries or outside files.** Plain SVG and JavaScript, so it stays free and loads nothing from other sites. Tables hold the same main numbers without JavaScript.
 - **Groups under 30 trials show no share**, as in the rest of the project.
 

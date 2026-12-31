@@ -1,12 +1,21 @@
-/* Colours follow the stain used on tissue slides: haematoxylin (violet) and eosin (pink). */
+/* Colours follow the stain used on tissue slides: haematoxylin (violet) and eosin (pink).
+   Dark mode is the same tissue under a fluorescence microscope. */
 :root {
   --ink: #26184a; --muted: #5d4d82; --violet: #6a52b3; --stop: #b3124f;
-  --eosin: #f9dfea; --line: #ddd3ea; --pale: #f6f2fb;
+  --eosin: #f9dfea; --line: #ddd3ea; --pale: #f6f2fb; --paper: #fff; --foot: #26184a;
   --display: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium", "Roboto Condensed", system-ui, sans-serif;
 }
+[data-theme=dark] {
+  --ink: #f1eaff; --muted: #b6a6da; --violet: #9c84f0; --stop: #fb4b86;
+  --eosin: #1d1137; --line: #3b2b60; --pale: #2a1c4b; --paper: #130a26; --foot: #1d1137;
+}
+[data-theme=dark] { color-scheme: dark; }
+/* Glow only once the outcome is on show, or it would give the answer away. */
+[data-theme=dark] .stage:not([data-step="0"], .timing) .stopped line, [data-theme=dark] .timing .stopped.over line { filter: drop-shadow(0 0 3px rgb(251 75 134 / .55)); }
+[data-theme=dark] figure img { filter: brightness(.86); }
 * { box-sizing: border-box; }
-html { color-scheme: light; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.6 "Segoe UI", system-ui, sans-serif; }
+html { color-scheme: light; background: var(--paper); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 "Segoe UI", system-ui, sans-serif; }
 h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; text-wrap: balance; margin: 0 0 16px; }
 h1 { font-size: clamp(2.3rem, 4.6vw, 4rem); }
 h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); }
@@ -16,8 +25,15 @@ a { color: var(--violet); text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--stop); outline-offset: 3px; }
 .note { color: var(--muted); font-size: .93rem; }
 button, select { font: inherit; color: inherit; }
-button { cursor: pointer; border: 0; border-radius: 4px; background: var(--ink); color: #fff; padding: 11px 20px; }
+button { cursor: pointer; border: 0; border-radius: 4px; background: var(--ink); color: var(--paper); padding: 11px 20px; }
 button:hover { background: var(--violet); }
+.quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.quiet:hover { background: var(--ink); color: var(--paper); }
+.row { display: flex; gap: 14px; align-items: center; margin: 8px 0; }
+.clock { margin-top: 18px; max-width: 460px; }
+.clock button { min-width: 88px; }
+#clock-text, #reason-text { font-weight: 600; min-height: 3.2em; }
+#theme { position: fixed; right: 16px; bottom: 16px; z-index: 5; display: flex; gap: 8px; align-items: center; padding: 9px 14px; border-radius: 22px; }
 input[type=range] { width: 100%; height: 32px; margin: 0; accent-color: var(--stop); cursor: grab; }
 
 /* Opening story: text scrolls past a picture that stays put. */
@@ -31,7 +47,7 @@ input[type=range] { width: 100%; height: 32px; margin: 0; accent-color: var(--st
 .guess label { display: block; font-weight: 600; }
 .guess output { font: 600 3.4rem/1 var(--display); font-variant-numeric: tabular-nums; display: block; margin: 10px 0 4px; }
 .guess button { margin-top: 12px; }
-.code { margin: 26px 0 0; }
+.code { margin: 26px 0 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 #feedback { font-weight: 600; min-height: 1.6em; }
 
 .lane { transition: transform .9s cubic-bezier(.6, 0, .2, 1); }
@@ -46,9 +62,39 @@ input[type=range] { width: 100%; height: 32px; margin: 0; accent-color: var(--st
 .stage:not([data-step="0"]) .stopped line, .stage:not([data-step="0"]) .stopped circle { stroke: var(--stop); }
 .stage:not([data-step="0"]) .stopped .end { opacity: 1; }
 .stage:not([data-step="0"]) .completed { opacity: .5; }
-[data-step="2"] .lane:not(.withdrawn), [data-step="3"] .lane:not(.slow) { opacity: .16; }
+[data-step="2"] .lane:not(.withdrawn), [data-step="3"] .lane:not(.picked) { opacity: .16; }
 .stage .lane.on { opacity: 1; }
 .lane.on .run { stroke-width: 5; opacity: 1; }
+/* The clock: a trial takes its colour only once it is over. */
+.stage.timing .lane:not(.over) line, .stage.timing .lane:not(.over) circle { stroke: var(--ink); }
+.stage.timing .lane:not(.over) { opacity: .55; }
+.stage.timing .lane:not(.over) .end { opacity: 0; }
+.stage.timing .completed.over { opacity: .8; }
+.stage.timing text.group-name { opacity: 0; transition: none; }
+#now { stroke: var(--ink); stroke-width: 1.5; opacity: 0; }
+.timing #now { opacity: .8; }
+
+/* The last scene: every trial as a dot. */
+#lanes, #dots { grid-area: 1 / 1; transition: opacity .7s; }
+#dots { width: 100%; height: 100%; min-height: 0; opacity: 0; pointer-events: none; overflow: visible; }
+#dots g { transform: scale(3.2); transform-origin: 0 0; transition: transform 1.3s cubic-bezier(.2, .7, .2, 1); }
+#dots path { fill: none; stroke-linecap: round; animation: appear .7s; }
+@keyframes appear { from { opacity: 0; } }
+#dots .d-stop { stroke: var(--stop); }
+#dots .d-done { stroke: var(--violet); }
+#dots .d-few { stroke: var(--ink); }
+#dots .d-rest { stroke: var(--violet); opacity: .2; }
+.stage { overflow: clip; }
+[data-step="4"] #lanes { opacity: 0; pointer-events: none; }
+[data-step="4"] #dots { opacity: 1; }
+[data-step="4"] #dots g { transform: none; }
+.key, .detail { grid-area: 2 / 1; }
+.key { visibility: hidden; margin: 0; max-width: none; display: flex; flex-wrap: wrap; gap: 4px 22px; border-top: 2px solid var(--ink); padding-top: 12px; }
+.key span::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 7px; background: var(--violet); }
+.key .k-stop::before { background: var(--stop); }
+.key .k-rest::before { opacity: .25; }
+[data-step="4"] .key { visibility: visible; }
+[data-step="4"] .detail { visibility: hidden; }
 .tick { stroke: var(--ink); opacity: .13; }
 svg text { font: 13px "Segoe UI", system-ui, sans-serif; fill: var(--muted); }
 .stage .group-name { font-weight: 600; font-size: 15px; fill: var(--violet); opacity: 0; transition: opacity .5s .6s; }
@@ -62,7 +108,7 @@ svg .strong { fill: var(--ink); font-weight: 600; }
 #facts { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .pager { display: flex; gap: 6px; align-self: start; }
 .pager button { padding: 6px 12px; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
-.pager button:hover { background: var(--ink); color: #fff; }
+.pager button:hover { background: var(--ink); color: var(--paper); }
 
 main { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 main > section { padding-top: clamp(64px, 11vh, 120px); }
@@ -72,13 +118,17 @@ main > section { padding-top: clamp(64px, 11vh, 120px); }
 .choice label { position: relative; cursor: pointer; }
 .choice input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .choice span { display: block; padding: 8px 16px; border-radius: 4px; background: var(--pale); }
-.choice input:checked + span { background: var(--ink); color: #fff; }
+.choice input:checked + span { background: var(--ink); color: var(--paper); }
+.story .choice { gap: 6px; margin: 6px 0 14px; }
+.story .choice span { padding: 5px 11px; font-size: .92rem; background: var(--paper); }
+.story .choice input:checked + span { background: var(--stop); }
 .choice input:focus-visible + span { outline: 3px solid var(--stop); outline-offset: 2px; }
 .move { transition: all .6s cubic-bezier(.4, 0, .2, 1); }
-.picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0 8px; }
+.picks { display: grid; gap: 10px; margin: 12px 0 0; max-width: 460px; }
+.picks label { display: grid; grid-template-columns: 110px 1fr; align-items: center; }
 .picks label { font-weight: 600; }
-.picks select { display: block; width: 100%; margin-top: 6px; padding: 10px; border: 1.5px solid var(--muted); border-radius: 4px; background: #fff; font-weight: 400; }
-.answer { font: 600 clamp(1.25rem, 2.4vw, 1.7rem)/1.3 var(--display); min-height: 2.6em; margin: 20px 0 0; }
+.picks select { display: block; width: 100%; padding: 8px 10px; border: 1.5px solid var(--muted); border-radius: 4px; background: var(--paper); font-weight: 400; }
+.answer { font: 600 clamp(1.25rem, 2.4vw, 1.7rem)/1.3 var(--display); min-height: 2.6em; margin: 18px 0 0; }
 .riskier { max-width: 640px; margin-top: 20px; }
 .riskier label { font-weight: 600; }
 
@@ -100,9 +150,9 @@ td { font-variant-numeric: tabular-nums; white-space: nowrap; }
 figure { margin: 18px 0 0; }
 figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
 figcaption { color: var(--muted); font-size: .93rem; margin-top: 8px; }
-footer { background: var(--ink); color: #fff; margin-top: 110px; padding: 40px max(20px, calc(50vw - 520px)); }
+footer { background: var(--foot); color: #fff; margin-top: 110px; padding: 40px max(20px, calc(50vw - 520px)); }
 footer a { color: #fff; }
-.no-js .stage, .no-js .guess, .no-js .live { display: none; }
+.no-js .stage, .no-js .guess, .no-js .live, .no-js #theme { display: none; }
 .no-js .story { display: block; }
 .no-js .step { min-height: 0; padding: 28px 0; }
 
@@ -118,7 +168,10 @@ footer a { color: #fff; }
   .steps { padding: 0 20px; }
   .step { min-height: 62vh; justify-content: flex-start; padding-top: 20px; scroll-margin-top: 50vh; scroll-margin-top: 50svh; }
   .step:last-child { min-height: 60vh; }
-  .picks, .pictures { grid-template-columns: 1fr; }
+  .pictures { grid-template-columns: 1fr; }
+  .picks label { grid-template-columns: 96px 1fr; }
+  #theme { position: static; z-index: auto; padding: 7px 12px; font-size: .9rem; }
+  .key { gap: 4px 12px; font-size: .82rem; }
   .bars thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .bars tr { display: grid; grid-template-columns: 1fr auto; padding: 7px 0; }
   .bars tbody th, .bars td { width: auto; padding: 0; }

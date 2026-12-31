@@ -104,6 +104,10 @@ def build():
 <meta name="description" content="How often Phase 2-3 cancer trials stop early, what sponsors say, and whether registration details can predict it.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<script>
+var saved; try {{ saved = localStorage.getItem("theme"); }} catch (e) {{}}
+document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
 </head>
 <body class="no-js">
 <script>document.body.className = "";</script>
@@ -118,13 +122,20 @@ def build():
 <input id="guess" type="range" min="0" max="100" value="50">
 <button id="reveal" type="button">Show the answer</button>
 </div>
-<p class="code"><a href="https://github.com/harisankar-work/cancer-trials-early-stopping">See the code on GitHub</a></p>
+<div class="code"><a href="https://github.com/harisankar-work/cancer-trials-early-stopping">See the code on GitHub</a>
+<button id="theme" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span>Dark mode</span></button>
+</div>
 </section>
 <section class="step" id="answer">
 <p id="feedback" role="status"></p>
 <h2>{len(stopped)} of these 100 stopped early</h2>
 <p>Across all {quality['cohort']:,} finished trials that started in 2008-2020, it is {pct(quality['share_stopped_early'])}.</p>
 <p class="note">Stopped early means terminated or withdrawn. It says nothing about whether a treatment works. This is not a medical tool.</p>
+<div class="live clock">
+<p><strong>Watch it happen.</strong> Start all 100 trials on the same day and let the years pass.</p>
+<div class="row"><button id="play" type="button">Play</button><input id="clock" type="range" min="0" max="17" step="0.1" value="17" aria-label="Years since the start"></div>
+<p id="clock-text"></p>
+</div>
 </section>
 <section class="step">
 <h2>{sample['counts']['WITHDRAWN']} ended before anyone joined</h2>
@@ -133,13 +144,34 @@ def build():
 <section class="step">
 <h2>{slow_sample} say recruitment was too slow</h2>
 <p>It is the reason sponsors give most often, in {pct(slow.share)} of all {labels['stopped']:,} stopped trials.</p>
+<div class="live">
+<fieldset class="choice" id="reason-choice"><legend>Light up another reason</legend></fieldset>
+<p id="reason-text" role="status"></p>
+</div>
 <p class="note">The 100 trials are a random sample with the same mix of outcomes as the full data. Every percentage on this page comes from the full data.</p>
+</section>
+<section class="step">
+<h2>Now all {quality['cohort']:,}</h2>
+<p>Each dot is one finished trial. Pick a group to gather its trials at the top. Earlier phases stopped more often than Phase 3.</p>
+<div class="live">
+<div class="picks">
+<label for="pick-phase">Phase<select id="pick-phase"><option value="">Any phase</option></select></label>
+<label for="pick-sponsor">Run by<select id="pick-sponsor"><option value="">Anyone</option></select></label>
+<label for="pick-cancer">Cancer type<select id="pick-cancer"><option value="">Any cancer type</option></select></label>
+</div>
+<p class="answer" id="group-text" role="status"></p>
+<svg id="group" class="chart" role="img" aria-label="The chosen group's share on a scale, next to the share for all trials."></svg>
+<div class="row"><button id="surprise" type="button">Surprise me</button><button id="clear" class="quiet" type="button">Show all trials</button></div>
+</div>
+<p class="note">Band: 95% interval. These are associations, not causes, and not a forecast for any one trial. Small groups can look high or low by chance.</p>
 </section>
 </div>
 <div class="stage" data-step="0">
 <svg id="lanes" role="img" aria-label="One hundred trials drawn as lines from start to end. Use the Previous and Next buttons to read about each one."></svg>
+<svg id="dots" role="img" aria-label="Every finished trial as a dot. The chosen group comes first, starting with those that stopped early."></svg>
+<p class="key" aria-hidden="true"><span class="k-stop">Stopped early</span><span class="k-done">Completed</span><span class="k-rest">Not in this group</span></p>
 <div class="detail">
-<div aria-live="polite"><p class="title" id="title">Point at a line to see the trial behind it</p><p id="facts"></p></div>
+<div aria-live="polite"><p class="title" id="title">Point at or tap a line to see its trial</p><p id="facts"></p></div>
 <div class="pager"><button id="previous" type="button">Previous</button><button id="next" type="button">Next</button></div>
 </div>
 </div>
@@ -160,25 +192,6 @@ def build():
 <p class="note">A trial can give more than one reason. Keyword rules did the grouping. They match {pct(labels['exact_match_on_200'], 0)} of 200 labels {labels['label_origin']}.</p>
 <details><summary>See the numbers for all stopped trials</summary>
 {bar_table("Share of stopped trials giving each reason", "Reason", reason_rows, "95% interval")}
-</details>
-</section>
-<section>
-<h2>Compare groups of trials</h2>
-<p>Earlier phases stopped more often than Phase 3. Pick any mix to see how it compares with all finished trials.</p>
-<div class="live">
-<div class="picks">
-<label for="pick-phase">Phase<select id="pick-phase"><option value="">Any phase</option></select></label>
-<label for="pick-sponsor">Run by<select id="pick-sponsor"><option value="">Anyone</option></select></label>
-<label for="pick-cancer">Cancer type<select id="pick-cancer"><option value="">Any cancer type</option></select></label>
-</div>
-<button id="clear" type="button">Show all trials</button>
-<p class="answer" id="group-text" role="status"></p>
-<svg id="group" class="chart" role="img" aria-label="The chosen group's share on a scale, next to the share for all trials."></svg>
-<p class="note">Dot: the group's share. Band: 95% interval.</p>
-</div>
-<p class="note">These are associations, not causes, and not a forecast for any one trial. Small groups can look high or low by chance.</p>
-<details><summary>See the numbers by phase</summary>
-{bar_table("Share of finished trials that stopped early, by phase", "Phase", phase_rows, "95% interval and trials")}
 </details>
 </section>
 <section>
@@ -220,6 +233,9 @@ def build():
 <li>The registry shows the latest version of each record. Some details may have been edited after registration.</li>
 <li>Stated reasons are the sponsor's own account and may be incomplete.</li>
 </ul>
+<details><summary>See the numbers by phase</summary>
+{bar_table("Share of finished trials that stopped early, by phase", "Phase", phase_rows, "95% interval and trials")}
+</details>
 </section>
 <section>
 <h2>The Power BI report</h2>
