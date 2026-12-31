@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which cancer trials stop early?</title>
+<meta name="description" content="How often Phase 2-3 cancer trials stop early, what sponsors say, and whether registration details can predict it.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Which Phase 2-3 cancer trials are likely to stop early, and why?</h1>
+<p class="lead">About three in ten finished trials stopped early, and slow recruitment is the reason sponsors give most often. Details known at registration predict it only weakly.</p>
+<p class="note">Stopped early means terminated or withdrawn. It says nothing about whether a treatment works. This is not a medical tool.</p>
+<dl class="numbers">
+<div><dt>finished trials studied, started 2008-2020</dt><dd>16,109</dd></div>
+<div><dt>stopped early (4,805 trials)</dt><dd>29.8%</dd></div>
+<div><dt>of stopped trials cite slow recruitment</dt><dd>39.3%</dd></div>
+</dl>
+</header>
+<main>
+<section>
+<h2>What sponsors say</h2>
+<p>Industry and universities give different reasons. Business decisions account for 33.9% of stopped industry trials, against 4.8% for universities, hospitals and others. For slow recruitment it is 19.6% against 49.2%.</p>
+<table class="bars"><caption>Share of stopped trials giving each reason</caption><thead><tr><th scope="col">Reason</th><td aria-hidden="true"></td><th scope="col">Share</th><th scope="col">95% interval</th></tr></thead><tbody>
+<tr><th scope="row">Slow recruitment</th><td class="bar" aria-hidden="true"><i class="" style="width:100.0%"></i></td><td>39.3%</td><td class="ci">37.9% to 40.7%</td></tr>
+<tr><th scope="row">Other</th><td class="bar" aria-hidden="true"><i class="" style="width:38.8%"></i></td><td>15.3%</td><td class="ci">14.3% to 16.3%</td></tr>
+<tr><th scope="row">Sponsor or business decision</th><td class="bar" aria-hidden="true"><i class="" style="width:36.3%"></i></td><td>14.3%</td><td class="ci">13.3% to 15.3%</td></tr>
+<tr><th scope="row">Not stated</th><td class="bar" aria-hidden="true"><i class="" style="width:27.8%"></i></td><td>10.9%</td><td class="ci">10.1% to 11.8%</td></tr>
+<tr><th scope="row">Funding</th><td class="bar" aria-hidden="true"><i class="" style="width:20.6%"></i></td><td>8.1%</td><td class="ci">7.4% to 8.9%</td></tr>
+<tr><th scope="row">Lack of effect</th><td class="bar" aria-hidden="true"><i class="" style="width:20.1%"></i></td><td>7.9%</td><td class="ci">7.2% to 8.7%</td></tr>
+<tr><th scope="row">Safety</th><td class="bar" aria-hidden="true"><i class="" style="width:11.2%"></i></td><td>4.4%</td><td class="ci">3.8% to 5.0%</td></tr>
+<tr><th scope="row">Investigator or site issue</th><td class="bar" aria-hidden="true"><i class="" style="width:8.6%"></i></td><td>3.4%</td><td class="ci">2.9% to 3.9%</td></tr>
+<tr><th scope="row">Drug supply</th><td class="bar" aria-hidden="true"><i class="" style="width:5.9%"></i></td><td>2.3%</td><td class="ci">1.9% to 2.8%</td></tr>
+<tr><th scope="row">COVID-19</th><td class="bar" aria-hidden="true"><i class="" style="width:2.5%"></i></td><td>1.0%</td><td class="ci">0.8% to 1.3%</td></tr>
+<tr><th scope="row">Positive result</th><td class="bar" aria-hidden="true"><i class="" style="width:0.7%"></i></td><td>0.3%</td><td class="ci">0.2% to 0.5%</td></tr>
+</tbody></table>
+<p class="note">Of 4,805 stopped trials. A trial can give more than one reason. Keyword rules did the grouping. They match 90% of 200 labels that AI drafted and one person then reviewed, agreeing with all.</p>
+</section>
+<section>
+<h2>Earlier phases stop more often</h2>
+<table class="bars"><caption>Share of finished trials that stopped early, by phase</caption><thead><tr><th scope="col">Phase</th><td aria-hidden="true"></td><th scope="col">Share</th><th scope="col">95% interval and trials</th></tr></thead><tbody>
+<tr><th scope="row">Phase 1/2</th><td class="bar" aria-hidden="true"><i class="" style="width:100.0%"></i></td><td>35.5%</td><td class="ci">33.8% to 37.2%, 3,005 trials</td></tr>
+<tr><th scope="row">Phase 2</th><td class="bar" aria-hidden="true"><i class="" style="width:86.6%"></i></td><td>30.7%</td><td class="ci">29.8% to 31.6%, 9,805 trials</td></tr>
+<tr><th scope="row">Phase 2/3</th><td class="bar" aria-hidden="true"><i class="" style="width:76.2%"></i></td><td>27.0%</td><td class="ci">22.9% to 31.6%, 392 trials</td></tr>
+<tr><th scope="row">Phase 3</th><td class="bar" aria-hidden="true"><i class="" style="width:60.3%"></i></td><td>21.4%</td><td class="ci">19.9% to 22.9%, 2,907 trials</td></tr>
+</tbody></table>
+<p class="note">These are associations, not causes. Phases also differ in other ways, such as who runs the trial.</p>
+</section>
+<section>
+<h2>Can it be predicted at registration?</h2>
+<p>Only weakly. Among the 10% of trials the model ranked riskiest, 48.5% stopped early, against 38.1% of all test trials. That may help decide which trials to look at first. It is not good enough to judge a single trial.</p>
+<table class="plain"><caption>Results on 3,298 later trials, with 95% intervals</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">Always predict the average</th><th scope="col">Model (boosted trees)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Stopped early in riskiest 10%</th><td>38.1% <span class="ci">(36.3% to 39.7%)</span></td><td>48.5% <span class="ci">(42.4% to 53.9%)</span></td></tr>
+<tr><th scope="row">ROC-AUC (0.5 is guessing)</th><td>0.500 <span class="ci">(0.500 to 0.500)</span></td><td>0.563 <span class="ci">(0.543 to 0.582)</span></td></tr>
+<tr><th scope="row">PR-AUC (higher is better)</th><td>0.381 <span class="ci">(0.363 to 0.397)</span></td><td>0.432 <span class="ci">(0.407 to 0.460)</span></td></tr>
+<tr><th scope="row">Brier score (lower is better)</th><td>0.248 <span class="ci">(0.240 to 0.255)</span></td><td>0.246 <span class="ci">(0.238 to 0.253)</span></td></tr>
+</tbody></table>
+<p class="note">Trained on trials started 2008-2015, chosen on 2016-2017 and tested once on 2018-2020. Its predicted risks average 26.8%, which is too low, so use the ranking and not the percentage. A simpler logistic regression scored about the same.</p>
+</section>
+<section>
+<h2>Trials with Indian sites</h2>
+<p>The evidence is thin. Only 38 India-only trials have finished, 4 of those stopped early, and 33% of all registered India-only trials have an unknown status.</p>
+<table class="bars"><caption>Share of finished trials that stopped early, by where the sites are</caption><thead><tr><th scope="col">Sites</th><td aria-hidden="true"></td><th scope="col">Share</th><th scope="col">95% interval and trials</th></tr></thead><tbody>
+<tr><th scope="row">India only</th><td class="bar" aria-hidden="true"><i class="india" style="width:35.2%"></i></td><td>10.5%</td><td class="ci">4.2% to 24.1%, 38 trials</td></tr>
+<tr><th scope="row">One country, not India</th><td class="bar" aria-hidden="true"><i class="" style="width:100.0%"></i></td><td>29.9%</td><td class="ci">29.1% to 30.8%, 11,779 trials</td></tr>
+<tr><th scope="row">India and other countries</th><td class="bar" aria-hidden="true"><i class="india" style="width:57.1%"></i></td><td>17.1%</td><td class="ci">12.4% to 23.2%, 187 trials</td></tr>
+<tr><th scope="row">Several countries, not India</th><td class="bar" aria-hidden="true"><i class="" style="width:77.7%"></i></td><td>23.3%</td><td class="ci">21.9% to 24.7%, 3,388 trials</td></tr>
+</tbody></table>
+<p>India-only trials against other single-country trials: -19.4 points (95% interval -25.8 to -5.8). That is a hint, not a finding. Among trials in several countries, with and without India: -6.1 points (95% interval -11.1 to +0.1), so there is no clear difference.</p>
+<p class="note">Trials with Indian sites are more often Phase 3 and industry-run, and these figures are not adjusted for that. This is not all Indian trials: many may be only in India's own registry, CTRI.</p>
+</section>
+<section>
+<h2>Method and limits</h2>
+<ul>
+<li>The data is public, from <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a>, downloaded 31 December 2026. Of 22,904 registered trials, those still unfinished or with unknown status are left out.</li>
+<li>Most unfinished trials are recent, so the share for recent years looks higher than it is.</li>
+<li>The model never sees the status, stated reason, results, completion dates, enrolment, or number of sites, because these can give away the outcome.</li>
+<li>The registry shows the latest version of each record. Some details may have been edited after registration.</li>
+<li>Stated reasons are the sponsor's own account and may be incomplete.</li>
+</ul>
+</section>
+<section>
+<h2>The Power BI report</h2>
+<p>The full report has five pages. The first two can be filtered, for example by phase or sponsor.</p>
+<figure><a href="images/overview.jpg"><img src="images/overview.jpg" width="1456" height="822" loading="lazy" alt="Overview page of the report: cards for finished trials and share stopped early, and charts by phase, sponsor, cancer type and start year"></a><figcaption>Overview. Select the picture to see it full size.</figcaption></figure>
+<figure><a href="images/reasons.jpg"><img src="images/reasons.jpg" width="1456" height="822" loading="lazy" alt="Reasons page of the report: stated reasons ranked, industry against universities, and a table of sponsors' own words"></a><figcaption>Reasons for stopping early.</figcaption></figure>
+</section>
+</main>
+<footer><p class="note">Not a medical tool. Differences are associations, not causes.</p></footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+Left out of the model,Why,Order
+"Overall status, why stopped",They are the outcome,1
+Completion and last-update dates,Set by the outcome,2
+Results and adverse events,Exist only after the trial,3
+Enrolment,"Usually the final count. Median 60 in completed, 15 in terminated, 0 in withdrawn trials",4
+Sites and countries,Edited later. Countries are blank for 37.6% of withdrawn and 2.3% of completed trials,5
+Start date format,"From 2017, 93.3% of month-only trials stopped early, against 34.3% with a full date",6

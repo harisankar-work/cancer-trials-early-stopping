@@ -1,0 +1,20 @@
+Cancer type,Order
+Blood: leukaemia and related,1
+Blood: lymphoma,2
+Blood: more than one type,3
+Blood: myeloma,4
+Brain and nerve,5
+Breast,6
+Colorectal and anal,7
+Gynaecological,8
+"Head, neck and thyroid",9
+"Kidney, bladder and testis",10
+"Liver, bile duct and pancreas",11
+Lung,12
+More than one organ type,13
+"Other, unclear or not cancer",14
+Prostate,15
+Sarcoma,16
+Skin,17
+"Solid tumours, type not given",18
+Stomach and oesophagus,19

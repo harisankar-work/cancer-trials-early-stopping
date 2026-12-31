@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review the labels</title>
+<link rel="icon" href="data:,">
+<style>
+:root { --ink:#142e42; --muted:#456072; --teal:#146a8a; --rust:#ab5119; --line:#c9d6e1; --pale:#f4f7fa; }
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0 auto; max-width: 820px; padding: 24px 20px 40px; color: var(--ink); background: #fff; font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+h1 { font-size: 1.5rem; margin: 0 0 14px; }
+h2 { font-size: 1rem; margin: 22px 0 8px; }
+button, input { font: inherit; color: inherit; }
+button { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+button:hover { border-color: var(--teal); }
+button:disabled { opacity: .5; cursor: default; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--rust); outline-offset: 2px; }
+.main { background: var(--teal); border-color: var(--teal); color: #fff; font-weight: 600; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tabs [aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
+progress { width: 100%; height: 8px; margin: 14px 0 4px; accent-color: var(--teal); }
+.small { color: var(--muted); font-size: .9rem; margin: 0; }
+#text { font-size: 1.3rem; line-height: 1.4; margin: 6px 0 8px; overflow-wrap: anywhere; }
+#item { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; min-height: 110px; }
+#draft { background: var(--pale); padding: 10px 14px; margin-top: 14px; justify-content: space-between; }
+#choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#choices button { text-align: left; display: grid; grid-template-columns: 1.6em 1fr; align-content: start; padding: 6px 12px; line-height: 1.35; }
+#choices button[aria-pressed=true] { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); background: #e8f2f6; }
+#choices b { font-weight: 600; } #choices span { grid-column: 2; }
+kbd { font: inherit; color: var(--muted); }
+#note { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; }
+#message { min-height: 1.5em; margin: 0 0 6px; font-weight: 600; } #message.bad { color: #a32020; }
+.end { justify-content: space-between; }
+#foot { position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--line); margin-top: 14px; padding: 8px 0 12px; }
+@media (max-width: 560px) { #choices { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<h1>Review the labels</h1>
+<div class="row tabs"><button id="tab-reasons"></button><button id="tab-relevance"></button><button id="tab-recheck"></button></div>
+<progress id="bar" aria-label="Reviewed"></progress>
+<div class="row" style="justify-content:space-between"><p class="small" id="count"></p>
+<label class="small"><input type="checkbox" id="hide"> Hide the draft until I ask</label></div>
+<section id="item"><p class="small" id="where"></p><p id="text"></p><p class="small" id="extra"></p></section>
+<div class="row" id="draft"><span id="draft-text"></span><button id="agree"></button></div>
+<h2 id="ask"></h2>
+<div id="choices"></div>
+<h2><label for="note">Note, if you were unsure (optional)</label></h2>
+<input id="note" maxlength="500" autocomplete="off">
+<div id="foot"><p id="message" role="status"></p>
+<div class="row end"><div class="row"><button id="back">Back</button><button id="skip">Skip</button><button id="next-open">Next unreviewed</button></div>
+<button class="main" id="save">Save my choice</button></div></div>
+<p class="small" style="margin-top:18px">Keys: A agrees with the draft. The key beside a group selects it. Enter saves. Left and right arrows move.</p>
+<script>
+const INFO = {
+  reasons: { column: "your_labels", draft: "draft_labels", many: true, tab: "Stated reasons",
+    ask: "What reason did the sponsor give? Pick all that apply.",
+    options: [
+      ["slow recruitment", "Too few patients joined, or they joined too slowly"],
+      ["funding", "Money ran out or was not granted"],
+      ["sponsor or business decision", "Company strategy, or the sponsor decided and gave no other reason"],
+      ["safety", "Side effects, toxicity or risk"],
+      ["lack of effect", "Did not work well enough, or futility"],
+      ["positive result", "Stopped because it worked"],
+      ["drug supply", "Drug or device not available"],
+      ["investigator or site issue", "Investigator left, or a staff or site problem"],
+      ["COVID-19", "The pandemic"],
+      ["other", "A clear reason that fits no other group"],
+      ["not stated", "Says what happened, but not why"]] },
+  relevance: { column: "your_label", draft: "draft_label", many: false, tab: "Cancer trial check",
+    ask: "Is this trial about cancer?",
+    options: [
+      ["cancer_treatment", "Treats a cancer", "Cancer treatment"],
+      ["cancer_supportive_or_prevention", "Side effects, surgery, imaging or prevention", "Cancer-related"],
+      ["benign", "A tumour or growth that is not cancer", "Benign tumour"],
+      ["unrelated", "Not about cancer", "Unrelated"]] } };
+INFO.recheck = { ...INFO.reasons, doneBy: "rechecked", tab: "Second look",
+  ask: "Your answer so far is selected. Keep it or change it, then save." };
+const KEYS = "1234567890-";
+const $ = id => document.getElementById(id);
+let data, kind = "reasons", at = { reasons: 0, relevance: 0 }, picked = [], shown = false, busy = false;
+
+const name = v => { const o = INFO[kind].options.find(o => o[0] === v); return o ? o[2] || o[0][0].toUpperCase() + o[0].slice(1) : v; };
+const rows = () => data[kind];
+const row = () => rows()[at[kind]];
+const isDone = (k, r) => r[INFO[k].doneBy || INFO[k].column];
+const done = k => data[k].filter(r => isDone(k, r)).length;
+const split = v => v ? v.split("; ") : [];
+
+function message(text, bad) { $("message").textContent = text; $("message").className = bad ? "bad" : ""; }
+
+function paintChoices() {
+  $("choices").replaceChildren(...INFO[kind].options.map(([value, help], i) => {
+    const b = document.createElement("button"), k = document.createElement("kbd"), t = document.createElement("b"), s = document.createElement("span");
+    k.textContent = KEYS[i]; t.textContent = name(value); s.textContent = help; s.className = "small";
+    b.append(k, t, s); b.setAttribute("aria-pressed", picked.includes(value)); b.onclick = () => pick(i);
+    return b;
+  }));
+}
+function pick(i) {
+  const o = INFO[kind].options[i]; if (!o || busy) return;
+  const on = picked.includes(o[0]);
+  picked = INFO[kind].many ? (on ? picked.filter(v => v !== o[0]) : [...picked, o[0]]) : (on ? [] : [o[0]]);
+  paintChoices(); $("choices").children[i].focus({ preventScroll: true });
+}
+function paintDraft() {
+  const hidden = $("hide").checked && !shown;
+  $("draft-text").textContent = hidden ? "The AI draft is hidden." : "AI draft: " + split(row()[INFO[kind].draft]).map(name).join(" + ") + (row().draft_note ? ". " + row().draft_note : "");
+  $("agree").textContent = hidden ? "Show draft" : "Agree";
+}
+function show() {
+  const r = row(), n = done(kind), total = rows().length; shown = false;
+  for (const k in INFO) { $("tab-" + k).textContent = `${INFO[k].tab}: ${done(k)} of ${data[k].length}`; $("tab-" + k).setAttribute("aria-pressed", k === kind); }
+  $("bar").max = total; $("bar").value = n;
+  $("count").textContent = n === total ? "All reviewed. You can still change any answer." : `${n} reviewed, ${total - n} to go`;
+  const link = document.createElement("a");
+  link.href = "https://clinicaltrials.gov/study/" + r.nct_id; link.target = "_blank"; link.rel = "noreferrer"; link.textContent = r.nct_id;
+  $("where").replaceChildren(`${at[kind] + 1} of ${total}, `, link, isDone(kind, r) ? ", reviewed" : "");
+  $("text").textContent = kind === "relevance" ? r.title : r.reason;
+  $("extra").textContent = kind === "relevance" ? "Conditions: " + r.conditions.split("|").join(", ") : "";
+  $("ask").textContent = INFO[kind].ask;
+  picked = split(r[INFO[kind].column]); $("note").value = r.your_note;
+  $("back").disabled = at[kind] === 0; $("skip").disabled = at[kind] === total - 1; $("next-open").disabled = n === total;
+  paintDraft(); paintChoices();
+}
+function go(i) { if (busy || i < 0 || i >= rows().length) return; at[kind] = i; message(""); show(); }
+function nextOpen(from) {
+  const n = rows().length;
+  for (let s = 0; s < n; s++) { const i = (from + s) % n; if (!isDone(kind, rows()[i])) return i; }
+  return Math.min(from, n - 1);
+}
+async function store(labels) {
+  if (busy) return;
+  if (!labels.length && !row()[INFO[kind].column]) return message("Pick a group first.", true);
+  busy = true; $("save").disabled = $("agree").disabled = true;
+  const i = at[kind], k = kind;
+  try {
+    const a = await fetch("/save", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kind: k, nct_id: row().nct_id, labels, note: $("note").value }) });
+    const reply = await a.json();
+    if (!a.ok) throw new Error(reply.error || "Not saved.");
+    data[k][i] = reply;
+    for (const other of ["reasons", "recheck"]) if (k !== "relevance") data[other] = data[other].map(r => r.nct_id === reply.nct_id ? reply : r);
+    message(labels.length ? `Saved ${reply.nct_id}: ${split(reply[INFO[k].column]).map(name).join(" + ")}` : `Cleared ${reply.nct_id}`);
+    if (labels.length) at[k] = nextOpen(i + 1);
+    document.activeElement.blur(); show();
+  } catch (e) {
+    message(e instanceof TypeError ? "Not saved. The review page has stopped running." : e.message, true);
+  } finally { busy = false; $("save").disabled = $("agree").disabled = false; }
+}
+function agree() {
+  if ($("hide").checked && !shown) { shown = true; return paintDraft(); }
+  store(split(row()[INFO[kind].draft]));
+}
+function tab(k) { if (busy) return; kind = k; message(""); show(); }
+
+$("tab-reasons").onclick = () => tab("reasons"); $("tab-relevance").onclick = () => tab("relevance"); $("tab-recheck").onclick = () => tab("recheck");
+$("back").onclick = () => go(at[kind] - 1); $("skip").onclick = () => go(at[kind] + 1); $("next-open").onclick = () => go(nextOpen(at[kind] + 1));
+$("agree").onclick = agree; $("save").onclick = () => store(picked); $("hide").onchange = paintDraft;
+document.addEventListener("keydown", e => {
+  if (!data || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  const typing = e.target === $("note"), choice = $("choices").contains(e.target);
+  if (e.key === "Enter" && (typing || choice || e.target === document.body)) { e.preventDefault(); return store(picked); }
+  if (typing) return;
+  if (e.key === "ArrowLeft") go(at[kind] - 1);
+  else if (e.key === "ArrowRight") go(at[kind] + 1);
+  else if (e.key.toLowerCase() === "a") agree();
+  else if (KEYS.includes(e.key)) pick(KEYS.indexOf(e.key));
+});
+fetch("/data").then(r => r.json()).then(d => {
+  data = d;
+  for (const k in INFO) { kind = k; at[k] = nextOpen(0); }
+  kind = done("reasons") === data.reasons.length && done("recheck") < data.recheck.length ? "recheck" : "reasons"; show();
+}).catch(() => message("Could not read the label files.", true));
+</script>
+</body>
+</html>

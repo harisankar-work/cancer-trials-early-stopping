@@ -1,0 +1,12 @@
+Reason,Order
+Slow recruitment,1
+Funding,2
+Sponsor or business decision,3
+Safety,4
+Lack of effect,5
+Positive result,6
+Drug supply,7
+Investigator or site issue,8
+COVID-19,9
+Other,10
+Not stated,11

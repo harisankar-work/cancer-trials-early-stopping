@@ -1,0 +1,179 @@
+"""Write reports/data_quality.md and .json.   python -m src.quality_report"""
+import json
+import math
+
+import pandas as pd
+
+from .config import PROCESSED, REPORTS
+
+NON_CANCER_SCREEN = (
+    r"cancer|carcino|tumou?r|neoplas|malignan|leuk[a]?emi|lymphom|myelom|sarcom|melanom|"
+    r"gliom|blastom|metasta|oncolog|myelodysplas|mesotheliom|adenoma|nsclc|sclc|"
+    r"chemotherap|myelofib|polycyth|waldenstr|macroglob|mycosis fung|hodgkin|histiocyt|"
+    r"thymom|seminom|germ cell|carcinoid|dcis|intraepithelial")
+
+
+def wilson(k, n, z=1.96):
+    """95% confidence interval for a share."""
+    p, d = k / n, 1 + z * z / n
+    mid, half = (p + z * z / (2 * n)) / d, z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return max(0.0, mid - half), min(1.0, mid + half)
+
+
+def pct(x, digits=1):
+    return f"{100 * x:.{digits}f}%"
+
+
+def share(k, n):
+    lo, hi = wilson(k, n)
+    return f"{pct(k / n)} ({pct(lo)} to {pct(hi)})"
+
+
+def table(headers, rows):
+    out = ["| " + " | ".join(headers) + " |", "|" + "---|" * len(headers)]
+    return "\n".join(out + ["| " + " | ".join(str(c) for c in r) + " |" for r in rows])
+
+
+def label_origin(checked, changed, total):
+    """Say plainly where the labels came from. Follows the word "labels"."""
+    if checked < total:
+        return f"drafted by AI, {checked} of {total} checked by a person so far"
+    return "that AI drafted and one person then reviewed, " + (f"changing {changed}" if changed else "agreeing with all")
+
+
+def main():
+    log = json.loads((PROCESSED / "clean_log.json").read_text())
+    manifest = log["download"]
+    refs = json.loads((REPORTS / "reference_counts.json").read_text())
+    every = pd.read_parquet(PROCESSED / "all_statuses.parquet")
+    d = pd.read_parquet(PROCESSED / "cohort.parquet")
+    review = pd.read_csv(REPORTS / "relevance_review.csv", dtype={"your_label": str}, keep_default_na=False)
+    n, stopped = len(d), int(d.stopped_early.sum())
+    term = d[d.post_status != "WITHDRAWN"]
+
+    by_year = []
+    for y, g in every.groupby("start_year"):
+        c = g.post_status.value_counts()
+        used = g[g.stopped_early.notna()]
+        k = int(used.stopped_early.sum())
+        by_year.append({"year": int(y), "registered": len(g), "used": len(used), "stopped": k,
+                        "unknown": int(c.get("UNKNOWN", 0)),
+                        "unfinished": len(g) - len(used) - int(c.get("UNKNOWN", 0)),
+                        "share_of_used": k / len(used), "share_of_registered": k / len(g)})
+
+    skip = {"title", "nct_id", "stopped_early", "study_type", "keywords"}
+    fields = [c for c in d if c not in skip and not c.startswith("post_")]
+    miss = [(c, d[c].isna().mean(), *(d[d.post_status == s][c].isna().mean()
+             for s in ("COMPLETED", "TERMINATED", "WITHDRAWN"))) for c in fields]
+    miss = sorted((m for m in miss if m[1] > 0), key=lambda m: -m[1])
+
+    month = d[d.post_start_precision == "month"]
+    late_month = month[month.start_year >= 2017]
+    late_day = d[(d.start_year >= 2017) & (d.post_start_precision == "day")]
+    no_country = d.post_countries.isna().groupby(d.post_status).mean()
+    enrol = d.groupby("post_status").post_enrollment.median()
+    text = (d.title.fillna("") + " " + d.conditions.fillna("") + " " + d.keywords.fillna("")).str.lower()
+    no_term = d[~text.str.contains(NON_CANCER_SCREEN)]
+    label = review.your_label.where(review.your_label != "", review.draft_label)
+    lab = label.value_counts()
+    unrelated, benign = int(lab.get("unrelated", 0)), int(lab.get("benign", 0))
+    reviewed = int((review.your_label != "").sum())
+    changed = int(((review.your_label != "") & (review.your_label != review.draft_label)).sum())
+
+    summary = {
+        "downloaded_at_utc": manifest["downloaded_at_utc"], "all_statuses": len(every),
+        "cohort": n, "stopped_early": stopped, "share_stopped_early": stopped / n,
+        "share_terminated_only": float(term.stopped_early.mean()),
+        "status_counts": every.post_status.value_counts().to_dict(),
+        "duplicate_rows_removed": log["duplicate_rows_removed"],
+        "no_start_date_all_statuses": manifest["no_start_date_all_statuses"],
+        "by_year": by_year,
+        "missing": {m[0]: m[1] for m in miss},
+        "month_only_start_2017_on": {"trials": len(late_month), "stopped": int(late_month.stopped_early.sum())},
+        "full_start_date_2017_on": {"trials": len(late_day), "stopped": int(late_day.stopped_early.sum())},
+        "relevance": {"sample": len(review), "unrelated": unrelated, "benign": benign,
+                      "labels_checked_by_a_person": reviewed},
+        "no_cancer_term": {"trials": len(no_term), "share": len(no_term) / n,
+                           "share_stopped": float(no_term.stopped_early.mean())},
+    }
+    (REPORTS / "data_quality.json").write_text(json.dumps(summary, indent=2))
+
+    first, last = by_year[0], by_year[-1]
+    md = f"""# Data quality report
+
+Generated by `src/quality_report.py`. Source: ClinicalTrials.gov API v2, registry data of
+{manifest['registry_version']['dataTimestamp'][:10]}, downloaded {manifest['downloaded_at_utc'][:10]}.
+Brackets show 95% confidence intervals.
+
+## Reference counts
+
+{table(['Group', 'Status', 'Brief', 'Now', 'Gap'], [(r['group'], r['status'].replace('|', ' + '), f"{r['brief']:,}", f"{r['now']:,}", f"{r['gap_pct']}%") for r in refs])}
+
+## Cohort
+
+{table(['Step', 'Trials'], [
+    ('Cancer, Phase 2-3, started 2008-2020, any status', f'{len(every):,}'),
+    ('Removed: status unknown', f"{sum(r['unknown'] for r in by_year):,}"),
+    ('Removed: still open, active or suspended', f"{sum(r['unfinished'] for r in by_year):,}"),
+    ('**Modelling cohort**', f'**{n:,}**')])}
+
+- Stopped early: {stopped:,} trials, {share(stopped, n)}
+- Terminated: {int((d.post_status == 'TERMINATED').sum()):,}. Withdrawn: {int((d.post_status == 'WITHDRAWN').sum()):,}. Completed: {int((d.post_status == 'COMPLETED').sum()):,}
+- Terminated only, for the sensitivity check: {share(int(term.stopped_early.sum()), len(term))}
+- Duplicate NCT IDs removed: {log['duplicate_rows_removed']}
+- Trials with no start date, any status, never in the cohort: {manifest['no_start_date_all_statuses']}
+
+## By start year
+
+{table(['Start year', 'Registered', 'Used', 'Status unknown', 'Unfinished', 'Stopped early', 'Stopped, % of used', 'Stopped, % of registered'],
+       [(r['year'], f"{r['registered']:,}", f"{r['used']:,}", r['unknown'], r['unfinished'], r['stopped'], pct(r['share_of_used']), pct(r['share_of_registered'])) for r in by_year])}
+
+**The rise is not evidence that trials stop more often.** The share of used trials goes from
+{pct(first['share_of_used'])} to {pct(last['share_of_used'])}, but the share of all registered trials goes from
+{pct(first['share_of_registered'])} to {pct(last['share_of_registered'])}. Recent trials that are still running, or have gone
+quiet, are left out, and a trial can stop sooner than it can finish. The last column may
+still rise as unfinished trials end.
+
+## Missing values
+
+Fields allowed as features, or used to build them, with any missing values:
+
+{table(['Field', 'All', 'Completed', 'Terminated', 'Withdrawn'], [(f'`{m[0]}`', *(pct(x) for x in m[1:])) for m in miss])}
+
+A missing maximum age normally means there is no upper limit. Withdrawn trials more often
+lack arm details, so a "missing" flag for arms could hint at the outcome.
+
+## Leakage found in the data
+
+- **Date format.** From 2017, {len(late_month)} cohort trials have a month-only start date, and
+  {int(late_month.stopped_early.sum())} of them ({pct(late_month.stopped_early.mean())}) stopped early. With a full date it is
+  {pct(late_day.stopped_early.mean())}. The format is banned as a feature.
+- **Start date.** It can be edited, and withdrawn trials often keep a planned date. This also
+  affects `registered_after_start`: true for {', '.join(f"{pct(v)} of {k.lower()}" for k, v in d.groupby('post_status').registered_after_start.mean().items())}.
+- **Countries.** Missing for {pct(no_country['WITHDRAWN'])} of withdrawn trials and {pct(no_country['COMPLETED'])} of completed ones.
+- **Enrolment.** Median {enrol['COMPLETED']:.0f} in completed trials, {enrol['TERMINATED']:.0f} in terminated, {enrol['WITHDRAWN']:.0f} in withdrawn.
+
+## Relevance review
+
+Random sample of {len(review)} cohort trials, with labels {label_origin(reviewed, changed, len(review))}.
+The review started from the drafts, so it is not an independent check. See `relevance_review.csv`.
+
+{table(['Label', 'Trials', 'Share'], [
+    ('Cancer treatment', int(lab.get('cancer_treatment', 0)), pct(lab.get('cancer_treatment', 0) / len(review), 0)),
+    ('Cancer-related: side effects, surgery, imaging, prevention', int(lab.get('cancer_supportive_or_prevention', 0)), pct(lab.get('cancer_supportive_or_prevention', 0) / len(review), 0)),
+    ('Benign tumour', benign, pct(benign / len(review), 0)),
+    ('Unrelated', unrelated, pct(unrelated / len(review), 0))])}
+
+- Error rate, unrelated or benign: {share(unrelated + benign, len(review))}
+- Error rate, unrelated only: {share(unrelated, len(review))}
+
+As a separate check on the full cohort, {len(no_term):,} trials ({pct(len(no_term) / n)}) have no cancer word
+in the title, conditions or keywords. {pct(no_term.stopped_early.mean())} of them stopped early. This is a rough word
+search and has not been checked by hand.
+"""
+    (REPORTS / "data_quality.md").write_text(md, encoding="utf-8")
+    print(md)
+
+
+if __name__ == "__main__":
+    main()

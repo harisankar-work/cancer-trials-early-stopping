@@ -1,0 +1,22 @@
+﻿number,nct_id,reason,label,rules
+29,NCT00708721,Data analysis revealed sufficient data for safety and efficacy,positive result,safety; positive result
+30,NCT02431260,"As of 31 JAN 2018, the study was terminated by the sponsor due to PK variability.",other,sponsor or business decision
+37,NCT00903942,funding was withdrawn from Drug company,funding,funding; sponsor or business decision
+43,NCT02560051,Slow accrual; resource re-allocation,slow recruitment; sponsor or business decision,slow recruitment
+51,NCT00638378,"According to the protocol, the sponsor terminated the study after it was determined that less than 2 of the first 22 patients showed a PSA50 response.",lack of effect,sponsor or business decision
+56,NCT03654729,"On 23 January 2020, the Sponsor announced that the United States (US) Food and Drug Administration (FDA) had issued a clinical hold in the US of the POLAR program.",other,sponsor or business decision
+57,NCT01990352,The PI determined that study specimens being obtained did not yield sufficient data to analyze the prespecified outcome measures and decided to terminate the study prior to meeting enrollment goals.,other,slow recruitment; positive result; investigator or site issue
+59,NCT01838642,Recruiting halted prematurely and will not resume. New study to open soon.,other,slow recruitment
+68,NCT01712659,The adult T-cell leukemia (ATL) research program was terminated after the death of the T-cell malignancy group Lead investigator.,investigator or site issue,other
+71,NCT01610570,Study was closed to enrollment before dose level one was completed.,not stated,other
+81,NCT02383433,PI discretion based on low accrual,slow recruitment,slow recruitment; investigator or site issue
+98,NCT03051672,"Based on two-stage design, the study ended at stage 1 with no evidence of promise based on pre-specified decision rule.",lack of effect,other
+104,NCT03770455,Early signs of progression and learned experience that the assumed time period between psa progression and radiographic progression was shorter than expected,lack of effect,other
+118,NCT03106155,Decision of IP support organization,sponsor or business decision,other
+132,NCT00894101,The main sponsor of this multi-center trial has submitted this protocol. A single participating site should not register this study.,other,sponsor or business decision
+146,NCT03442985,"Trial was terminated early to analyze the accumulated data and evaluate the efficacy, safety and future of palovarotene in MO.",other,safety
+149,NCT01515046,Standard of care changed to FOLFIRINOX; poor accrual.,slow recruitment; other,slow recruitment
+152,NCT01339910,Accrual terminated as recommended by the data and safety monitoring board.,other,slow recruitment
+162,NCT03104270,The study was terminated early by Funding Sponsor due to low enrollment.,slow recruitment,slow recruitment; funding
+166,NCT04212221,Due to the rapid shifting of liver cancer disease landscape and the company's adjustment of development strategy.,sponsor or business decision; other,sponsor or business decision
+189,NCT02501278,company (Inovio) is no longer able to support the study,funding,funding; sponsor or business decision

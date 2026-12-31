@@ -1,0 +1,183 @@
+{
+  "downloaded_at_utc": "2026-12-31T10:51:58+00:00",
+  "all_statuses": 22904,
+  "cohort": 16109,
+  "stopped_early": 4805,
+  "share_stopped_early": 0.2982804643367062,
+  "share_terminated_only": 0.24910322837783977,
+  "status_counts": {
+    "COMPLETED": 11304,
+    "UNKNOWN": 4378,
+    "TERMINATED": 3750,
+    "ACTIVE_NOT_RECRUITING": 1796,
+    "WITHDRAWN": 1055,
+    "RECRUITING": 525,
+    "SUSPENDED": 71,
+    "NOT_YET_RECRUITING": 15,
+    "ENROLLING_BY_INVITATION": 10
+  },
+  "duplicate_rows_removed": 0,
+  "no_start_date_all_statuses": 305,
+  "by_year": [
+    {
+      "year": 2008,
+      "registered": 1587,
+      "used": 1381,
+      "stopped": 372,
+      "unknown": 181,
+      "unfinished": 25,
+      "share_of_used": 0.26937002172338886,
+      "share_of_registered": 0.23440453686200377
+    },
+    {
+      "year": 2009,
+      "registered": 1596,
+      "used": 1375,
+      "stopped": 350,
+      "unknown": 186,
+      "unfinished": 35,
+      "share_of_used": 0.2545454545454545,
+      "share_of_registered": 0.21929824561403508
+    },
+    {
+      "year": 2010,
+      "registered": 1495,
+      "used": 1280,
+      "stopped": 354,
+      "unknown": 183,
+      "unfinished": 32,
+      "share_of_used": 0.2765625,
+      "share_of_registered": 0.23678929765886286
+    },
+    {
+      "year": 2011,
+      "registered": 1564,
+      "used": 1318,
+      "stopped": 346,
+      "unknown": 202,
+      "unfinished": 44,
+      "share_of_used": 0.26251896813353565,
+      "share_of_registered": 0.22122762148337596
+    },
+    {
+      "year": 2012,
+      "registered": 1505,
+      "used": 1221,
+      "stopped": 320,
+      "unknown": 236,
+      "unfinished": 48,
+      "share_of_used": 0.2620802620802621,
+      "share_of_registered": 0.21262458471760798
+    },
+    {
+      "year": 2013,
+      "registered": 1468,
+      "used": 1161,
+      "stopped": 308,
+      "unknown": 240,
+      "unfinished": 67,
+      "share_of_used": 0.2652885443583118,
+      "share_of_registered": 0.2098092643051771
+    },
+    {
+      "year": 2014,
+      "registered": 1590,
+      "used": 1207,
+      "stopped": 342,
+      "unknown": 280,
+      "unfinished": 103,
+      "share_of_used": 0.28334714167357083,
+      "share_of_registered": 0.21509433962264152
+    },
+    {
+      "year": 2015,
+      "registered": 1798,
+      "used": 1316,
+      "stopped": 383,
+      "unknown": 338,
+      "unfinished": 144,
+      "share_of_used": 0.29103343465045595,
+      "share_of_registered": 0.21301446051167963
+    },
+    {
+      "year": 2016,
+      "registered": 1823,
+      "used": 1201,
+      "stopped": 348,
+      "unknown": 443,
+      "unfinished": 179,
+      "share_of_used": 0.28975853455453787,
+      "share_of_registered": 0.19089413055403182
+    },
+    {
+      "year": 2017,
+      "registered": 2014,
+      "used": 1351,
+      "stopped": 425,
+      "unknown": 393,
+      "unfinished": 270,
+      "share_of_used": 0.3145817912657291,
+      "share_of_registered": 0.21102284011916583
+    },
+    {
+      "year": 2018,
+      "registered": 2104,
+      "used": 1262,
+      "stopped": 445,
+      "unknown": 482,
+      "unfinished": 360,
+      "share_of_used": 0.3526148969889065,
+      "share_of_registered": 0.2115019011406844
+    },
+    {
+      "year": 2019,
+      "registered": 2140,
+      "used": 1041,
+      "stopped": 406,
+      "unknown": 609,
+      "unfinished": 490,
+      "share_of_used": 0.3900096061479347,
+      "share_of_registered": 0.1897196261682243
+    },
+    {
+      "year": 2020,
+      "registered": 2220,
+      "used": 995,
+      "stopped": 406,
+      "unknown": 605,
+      "unfinished": 620,
+      "share_of_used": 0.40804020100502514,
+      "share_of_registered": 0.18288288288288287
+    }
+  ],
+  "missing": {
+    "max_age_years": 0.7339375504376435,
+    "mesh_conditions": 0.06884350363151033,
+    "min_age_years": 0.024706685703643927,
+    "n_arms": 0.016140045937053822,
+    "intervention_model": 0.005214476379663542,
+    "allocation": 0.003910857284747656,
+    "masking": 0.002607238189831771,
+    "primary_purpose": 0.0023589297908001737,
+    "sex": 0.00018623129927369795
+  },
+  "month_only_start_2017_on": {
+    "trials": 149,
+    "stopped": 139
+  },
+  "full_start_date_2017_on": {
+    "trials": 4500,
+    "stopped": 1543
+  },
+  "relevance": {
+    "sample": 50,
+    "unrelated": 2,
+    "benign": 2,
+    "labels_checked_by_a_person": 50
+  },
+  "no_cancer_term": {
+    "trials": 686,
+    "share": 0.04258489043391893,
+    "share_stopped": 0.2099125364431487
+  }
+}

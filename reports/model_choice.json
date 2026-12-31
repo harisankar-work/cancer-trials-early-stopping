@@ -1,0 +1,88 @@
+{
+  "margin": 0.01,
+  "models": {
+    "logistic": {
+      "features": "base",
+      "columns": [
+        "phase",
+        "sponsor_class",
+        "cancer_type",
+        "allocation",
+        "intervention_model",
+        "masking",
+        "primary_purpose",
+        "sex",
+        "has_collaborators",
+        "n_arms",
+        "n_intervention_types",
+        "n_criteria",
+        "eligibility_length",
+        "min_age",
+        "has_max_age",
+        "max_age",
+        "uses_drug",
+        "uses_biological",
+        "uses_radiation",
+        "uses_procedure",
+        "uses_device",
+        "uses_behavioral"
+      ],
+      "params": {
+        "alpha": 1
+      },
+      "validation_pr_auc": 0.35517828164591136
+    },
+    "boosted_trees": {
+      "features": "base",
+      "columns": [
+        "phase",
+        "sponsor_class",
+        "cancer_type",
+        "allocation",
+        "intervention_model",
+        "masking",
+        "primary_purpose",
+        "sex",
+        "has_collaborators",
+        "n_arms",
+        "n_intervention_types",
+        "n_criteria",
+        "eligibility_length",
+        "min_age",
+        "has_max_age",
+        "max_age",
+        "uses_drug",
+        "uses_biological",
+        "uses_radiation",
+        "uses_procedure",
+        "uses_device",
+        "uses_behavioral"
+      ],
+      "params": {
+        "learning_rate": 0.04,
+        "max_iter": 300,
+        "max_leaf_nodes": 4,
+        "min_samples_leaf": 60,
+        "l2_regularization": 5.0
+      },
+      "validation_pr_auc": 0.37268661460221664
+    }
+  },
+  "feature_gain_pr_auc": {
+    "logistic": {
+      "base + start year": -9.646951892050559e-05,
+      "base + registered after start": 0.0071405779525620106,
+      "base + both": 0.005907688757651242
+    },
+    "boosted_trees": {
+      "base + start year": 0.005753927592049846,
+      "base + registered after start": 0.004841492818588755,
+      "base + both": 0.01245465724020478
+    }
+  },
+  "chosen": "boosted_trees",
+  "train_trials": 10259,
+  "validation_trials": 2552,
+  "train_base_rate": 0.27049420021444587,
+  "validation_base_rate": 0.3028996865203762
+}

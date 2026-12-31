@@ -1,0 +1,51 @@
+[
+  {
+    "group": "Cancer, Phase 2-3, worldwide",
+    "status": "COMPLETED",
+    "brief": 20724,
+    "now": 20724,
+    "gap_pct": 0.0
+  },
+  {
+    "group": "Cancer, Phase 2-3, worldwide",
+    "status": "TERMINATED|WITHDRAWN",
+    "brief": 7971,
+    "now": 7971,
+    "gap_pct": 0.0
+  },
+  {
+    "group": "India sites, all diseases",
+    "status": "COMPLETED",
+    "brief": 3623,
+    "now": 3623,
+    "gap_pct": 0.0
+  },
+  {
+    "group": "India sites, all diseases",
+    "status": "TERMINATED",
+    "brief": 352,
+    "now": 352,
+    "gap_pct": 0.0
+  },
+  {
+    "group": "India sites, all diseases",
+    "status": "WITHDRAWN",
+    "brief": 70,
+    "now": 70,
+    "gap_pct": 0.0
+  },
+  {
+    "group": "India sites, all diseases",
+    "status": "UNKNOWN",
+    "brief": 681,
+    "now": 681,
+    "gap_pct": 0.0
+  },
+  {
+    "group": "India sites, cancer",
+    "status": "TERMINATED",
+    "brief": 76,
+    "now": 76,
+    "gap_pct": 0.0
+  }
+]
