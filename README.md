@@ -2,6 +2,8 @@
 
 **Question:** using only what is known when a trial is registered, which Phase 2-3 cancer trials are likely to stop early, and why?
 
+**[See the one-page site](https://cancer-trials-early-stopping.vercel.app/)**
+
 ## Main finding
 
 Of 16,109 finished trials that started in 2008-2020, **29.8% stopped early** (95% interval 29.1% to 30.5%). Slow recruitment is the reason sponsors give most often, in 39.3% of stopped trials. **Registration details predict early stopping only weakly**, so the model can help rank trials but cannot judge a single one.
@@ -69,7 +71,7 @@ This starts from the cleaned data in `data/processed` and gives the numbers abov
 To start from new data instead, run `src.download --refresh` and then `src.clean` first. The numbers will change.
 
 - **Power BI report:** the commands above create it. Open `pbi/trials.pbip` and press Refresh. Pictures: [overview](site/images/overview.jpg), [reasons](site/images/reasons.jpg).
-- **One-page site:** open `site/index.html` in a browser.
+- **One-page site:** [online](https://cancer-trials-early-stopping.vercel.app/), or open `site/index.html` in a browser.
 - **Full results:** [data quality](reports/data_quality.md), [exploration](reports/exploration.md), [model](reports/model_report.md), [reasons](reports/stop_reasons.md), [India](reports/india.md).
 - **Data source:** ClinicalTrials.gov, US National Library of Medicine, downloaded 31 December 2026. The records were cleaned and grouped for this project.
 - **Licence:** [MIT](LICENSE) for the code and writing. The trial records come from ClinicalTrials.gov and are not covered by it.

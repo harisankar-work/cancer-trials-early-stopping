@@ -48,9 +48,12 @@ def test_sentences():
     assert "unrelated or benign: 8.0%" in (REPORTS / "data_quality.md").read_text(encoding="utf-8")
 
 
+SITE_URL = "https://cancer-trials-early-stopping.vercel.app/"
+
+
 def test_links_and_wording():
     for f in re.findall(r"\]\(([^)]+)\)", TEXT):
-        assert (ROOT / f).exists(), f
+        assert f == SITE_URL or (ROOT / f).exists(), f
     assert not re.search(r"\bfail|caused by|human-labelled", TEXT.lower())
     for m in re.findall(r"-m src\.(\w+)", TEXT):
         assert (ROOT / "src" / f"{m}.py").exists(), m
