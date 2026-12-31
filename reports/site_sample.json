@@ -1,0 +1,971 @@
+{
+ "size": 100,
+ "counts": {
+  "COMPLETED": 70,
+  "TERMINATED": 23,
+  "WITHDRAWN": 7
+ },
+ "left_out_no_end_date": 189,
+ "trials": [
+  {
+   "id": "NCT03130764",
+   "title": "Durvalumab and Tremelimumab for Adjuvant Therapy of Resected NSCLC",
+   "start": 2017,
+   "years": 0.0,
+   "status": "withdrawn",
+   "words": "PI Transferred",
+   "reasons": [
+    "investigator or site issue"
+   ]
+  },
+  {
+   "id": "NCT03672539",
+   "title": "Liposome-encapsulated Daunorubicin-Cytarabine and Gemtuzumab Ozogamicin in Treating Patients With Relapsed or Refractory Acute Myeloid Leukemia (AML) or High Risk Myelodysplastic Syndrome",
+   "start": 2018,
+   "years": 7.69,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT03017521",
+   "title": "K-BASKET, TAS-117, PI3K/AKT Gene Aberration",
+   "start": 2017,
+   "years": 2.11,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT02352103",
+   "title": "Impact of Robot-assisted Radical Prostatectomy Technique on Short-term Continence Recovery",
+   "start": 2015,
+   "years": 3.33,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT02937675",
+   "title": "A Phase 1-2 Dose-Escalation and Cohort-Expansion Study of Oral Tomivosertib (eFT-508) in Subjects With Hematological Malignancies",
+   "start": 2017,
+   "years": 2.15,
+   "status": "terminated",
+   "words": "patient recruitment",
+   "reasons": [
+    "slow recruitment"
+   ]
+  },
+  {
+   "id": "NCT01864850",
+   "title": "Non Inferiority Trial of Standard RT Versus Hypofractionated Split Course in Elderly Vulnerable Patients With HNSCC",
+   "start": 2013,
+   "years": 6.63,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT03732781",
+   "title": "Study of Radspherin® in Colorectal Carcinoma Subjects With Peritoneal Carcinomatosis Treated With HIPEC",
+   "start": 2020,
+   "years": 4.96,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT00726180",
+   "title": "Use of Trastuzumab to Induce Increased ER Expression in ER-negative/Low, Her-2/Neu Positive Breast Cancer",
+   "start": 2008,
+   "years": 2.25,
+   "status": "terminated",
+   "words": "Due to low enrollment",
+   "reasons": [
+    "slow recruitment"
+   ]
+  },
+  {
+   "id": "NCT03601507",
+   "title": "Alpelisib in Treating Participants With Transorally Resectable HPV-Associated Stage I-IVA Oropharyngeal Cancer",
+   "start": 2019,
+   "years": 3.2,
+   "status": "terminated",
+   "words": "Novartis has chosen to withdraw support for this trial",
+   "reasons": [
+    "other"
+   ]
+  },
+  {
+   "id": "NCT01487265",
+   "title": "Trial of Erlotinib and BKM120 in Patients With Advanced Non Small Cell Lung Cancer Previously Sensitive to Erlotinib",
+   "start": 2014,
+   "years": 3.78,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT04157088",
+   "title": "Study to Compare the Effects of Drug Darolutamide and Drug Enzalutamide on Physical Function, Including Balance and Daily Activity, in Patients With Castration-resistant Prostate Cancer (CRPC)",
+   "start": 2019,
+   "years": 2.56,
+   "status": "terminated",
+   "words": "The results of the lead-in phase did not fulfill the criteria set for moving into the randomized phase",
+   "reasons": [
+    "other"
+   ]
+  },
+  {
+   "id": "NCT02127151",
+   "title": "A Parp Inhibitor (BMN 673) for Inoperable Advanced eNDometrial cAncer",
+   "start": 2014,
+   "years": 0.0,
+   "status": "withdrawn",
+   "words": "Withdrawal of Industry support for the study",
+   "reasons": [
+    "funding"
+   ]
+  },
+  {
+   "id": "NCT02362035",
+   "title": "ACP-196 (Acalabrutinib) in Combination With Pembrolizumab, for Treatment of Hematologic Malignancies",
+   "start": 2015,
+   "years": 10.68,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT01979211",
+   "title": "Post-operative Radiation With Cetuximab for Locally Advanced Cutaneous Squamous Cell Carcinoma of the Head and Neck",
+   "start": 2013,
+   "years": 8.3,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT04068519",
+   "title": "Study Investigating Safety, Tolerability, Pharmacokinetics (PK) and Antitumor Activities of Anti-PD-1 (Programmed Death-1) Monoclonal Antibody",
+   "start": 2016,
+   "years": 3.42,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT01880996",
+   "title": "Tai-chi / Qi-gong in Patients With Patients With Gynecological Malignancies",
+   "start": 2014,
+   "years": 0.0,
+   "status": "withdrawn",
+   "words": "The deparment failed to detect patients that were willing to participate in this study",
+   "reasons": [
+    "other"
+   ]
+  },
+  {
+   "id": "NCT02957019",
+   "title": "A Phase I/II Study of the Tumor-targeting Human L19-IL2 Monoclonal Antibody-cytokine Fusion Protein in Combination With Rituximab in Relapsed or Refractory Diffuse Large B-cell Lymphoma (DLBCL)",
+   "start": 2013,
+   "years": 10.16,
+   "status": "terminated",
+   "words": "Slow progression due to difficulties in finding eligible patients. Competitive clinical trials with innovative agents and new approved products leaddefinitive stop.",
+   "reasons": [
+    "slow recruitment"
+   ]
+  },
+  {
+   "id": "NCT02244463",
+   "title": "A Phase I/II Study of MLN0128 in Metastatic Anaplastic Thyroid Cancer and Incurably Poorly Differentiated or Radioidodine Refractory Differentiated Thyroid Cancer",
+   "start": 2015,
+   "years": 6.83,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT01718327",
+   "title": "A Study of Sunitinib in Patients With Advanced Cholangiocarcinoma",
+   "start": 2011,
+   "years": 5.21,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT02607553",
+   "title": "Safety and Activity of G-202 in Patients With Clear Cell Renal Cell Carcinoma That Expresses PSMA",
+   "start": 2016,
+   "years": 0.67,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT02967133",
+   "title": "A Study of Nivolumab +/- Nab-paclitaxel in Non-small Cell Lung Cancer",
+   "start": 2016,
+   "years": 1.08,
+   "status": "terminated",
+   "words": "Lack of enrollment",
+   "reasons": [
+    "slow recruitment"
+   ]
+  },
+  {
+   "id": "NCT02031458",
+   "title": "A Study of Atezolizumab in Participants With Programmed Death - Ligand 1 (PD-L1) Positive Locally Advanced or Metastatic Non-Small Cell Lung Cancer",
+   "start": 2014,
+   "years": 4.97,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT03043599",
+   "title": "Ipilimumab + Nivolumab w/Thoracic Radiotherapy for Extensive-Stage Small Cell Lung Cancer",
+   "start": 2017,
+   "years": 6.75,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT02540928",
+   "title": "AMG 319 in HPV Positive and Negative HNSCC",
+   "start": 2015,
+   "years": 2.59,
+   "status": "terminated",
+   "words": "Safety Reasons",
+   "reasons": [
+    "safety"
+   ]
+  },
+  {
+   "id": "NCT01586195",
+   "title": "Study Of Zelboraf (Vemurafenib) in Patients With Locally-Advanced, Unresectable, Stage IIIc Or Metastatic Melanoma and Activating Exon 15 BRAF Mutations Other Than V600E",
+   "start": 2011,
+   "years": 3.5,
+   "status": "terminated",
+   "words": "Recruitment challenges",
+   "reasons": [
+    "slow recruitment"
+   ]
+  },
+  {
+   "id": "NCT02415023",
+   "title": "A Phase Ib/2 Clinical Study of Fruquintinib Combined With Paclitaxel in the Treatment of Advanced Gastric Cancer",
+   "start": 2014,
+   "years": 2.39,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT00539474",
+   "title": "\"The Efficacy of 'Radioguided Occult Lesion Localization' (ROLL) Versus 'Wire-guided Localization' (WGL) in Breast Conserving Surgery for Non-palpable Breast Cancer: a Randomized Clinical Trial\"",
+   "start": 2008,
+   "years": 3.83,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT03688230",
+   "title": "Study of Abituzumab in Combination With Cetuximab and FOLFIRI in Patients With Metastatic Colorectal Cancer.",
+   "start": 2019,
+   "years": 0.0,
+   "status": "withdrawn",
+   "words": "Co-development decision",
+   "reasons": [
+    "other"
+   ]
+  },
+  {
+   "id": "NCT01696032",
+   "title": "SGI-110 in Combination With Carboplatin in Ovarian Cancer",
+   "start": 2012,
+   "years": 3.92,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT01067287",
+   "title": "Blockade of PD-1 in Conjunction With the Dendritic Cell/Myeloma Vaccines Following Stem Cell Transplantation",
+   "start": 2010,
+   "years": 16.67,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT04293679",
+   "title": "Open Label, Dose Escalation Study for the Safety and Efficacy of STP705 in Adult Patients With isSCC",
+   "start": 2019,
+   "years": 1.59,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT00960999",
+   "title": "Radiation Therapy in Treating Patients With Stage I Non-Small Cell Lung Cancer",
+   "start": 2009,
+   "years": 8.53,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT02367794",
+   "title": "A Study of Atezolizumab in Combination With Carboplatin + Paclitaxel or Carboplatin + Nab-Paclitaxel Compared With Carboplatin + Nab-Paclitaxel in Participants With Stage IV Squamous Non-Small Cell Lung Cancer (NSCLC) [IMpower131]",
+   "start": 2015,
+   "years": 5.69,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT03287271",
+   "title": "ROCKIF Trial: Re-sensitization of Carboplatin-resistant Ovarian Cancer With Kinase Inhibition of FAK",
+   "start": 2018,
+   "years": 7.09,
+   "status": "terminated",
+   "words": "Due to loss of funding",
+   "reasons": [
+    "funding"
+   ]
+  },
+  {
+   "id": "NCT01323790",
+   "title": "Assessment of Efficacy and Safety in Patients With Non-cancer-related Pain and Opioid-induced Constipation",
+   "start": 2011,
+   "years": 1.51,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT03531632",
+   "title": "MGD007 Combined With MGA012 in Relapsed/Refractory Metastatic Colorectal Cancer",
+   "start": 2018,
+   "years": 1.68,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT01988090",
+   "title": "High Dose Vitamin D vs Standard Dose Vitamin D Study",
+   "start": 2013,
+   "years": 5.02,
+   "status": "terminated",
+   "words": "An interim analysis demonstrated no benefit of high dose vitamin D when compared to standard dose vitamin D in the reduction or prevention of arthralgia",
+   "reasons": [
+    "lack of effect"
+   ]
+  },
+  {
+   "id": "NCT01622621",
+   "title": "Stereotactic Body Radiotherapy (SBRT) Versus Sublobar Resection for High-Risk Patients Non-Small Lung Cancer",
+   "start": 2012,
+   "years": 4.98,
+   "status": "terminated",
+   "words": "Unable to enroll to the randomized arm.",
+   "reasons": [
+    "slow recruitment"
+   ]
+  },
+  {
+   "id": "NCT00684242",
+   "title": "Lenalidomide (Revlimid) for the Treatment of Refractory Cancer Pain",
+   "start": 2008,
+   "years": 3.42,
+   "status": "terminated",
+   "words": "Low accrual.",
+   "reasons": [
+    "slow recruitment"
+   ]
+  },
+  {
+   "id": "NCT03354962",
+   "title": "Induction of Immune-mediated aBscOpal Effect thrOugh STEreotactic Radiation Therapy in Metastatic Melanoma Patients Treated by PD-1 + CTLA-4 Inhibitors (BOOSTER MELANOMA)",
+   "start": 2018,
+   "years": 2.03,
+   "status": "terminated",
+   "words": "Slow recruitment rate",
+   "reasons": [
+    "slow recruitment"
+   ]
+  },
+  {
+   "id": "NCT01131364",
+   "title": "Combination Therapy of F16IL2 and Doxorubicin in Solid Tumour Patients",
+   "start": 2008,
+   "years": 4.5,
+   "status": "terminated",
+   "words": null,
+   "reasons": [
+    "not stated"
+   ]
+  },
+  {
+   "id": "NCT00684983",
+   "title": "Capecitabine and Lapatinib Ditosylate With or Without Cixutumumab in Treating Patients With Previously Treated HER2-Positive Stage IIIB-IV Breast Cancer",
+   "start": 2008,
+   "years": 11.21,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT03979014",
+   "title": "Nonavalent Prophylactic HPV Vaccine (GARDASIL9) After Local Conservative Treatment for Cervical Intra-epithelial Neoplasia",
+   "start": 2019,
+   "years": 5.85,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT03852979",
+   "title": "Neo-Adjuvant Chemotherapy and Conservative Surgery in Cervical Cancer to Preserve Fertility",
+   "start": 2018,
+   "years": 1.17,
+   "status": "terminated",
+   "words": "study is merged with CONTESSA study",
+   "reasons": [
+    "other"
+   ]
+  },
+  {
+   "id": "NCT02294461",
+   "title": "An Asian Study to Evaluate Efficacy and Safety of Oral Enzalutamide in Progressive Metastatic Prostate Cancer Participants",
+   "start": 2014,
+   "years": 10.23,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT03446547",
+   "title": "Ablative STEreotactic RadiOtherapy wIth Durvalumab (MEDI4736)",
+   "start": 2017,
+   "years": 7.82,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT01071915",
+   "title": "Efficacy and Safety of Degarelix One Month Dosing Regimen in Korean Patients With Prostate Cancer",
+   "start": 2010,
+   "years": 1.67,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT03257631",
+   "title": "A Study of Pomalidomide Monotherapy for Children and Young Adults With Recurrent or Progressive Primary Brain Tumors",
+   "start": 2017,
+   "years": 5.99,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT03297593",
+   "title": "Nivolumab in Combination With Ipilimumab in Patients With Metastatic Renal Cell Carcinoma",
+   "start": 2017,
+   "years": 7.38,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT02725528",
+   "title": "Evaluation of Xiaflex: Trial of Effectivenss iN Dupuytren's",
+   "start": 2017,
+   "years": 4.44,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT02677038",
+   "title": "Olaparib in Treating Patients With Stage IV Pancreatic Cancer",
+   "start": 2016,
+   "years": 5.68,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT01373164",
+   "title": "A Study in Metastatic Cancer and Advanced or Metastatic Unresectable Pancreatic Cancer",
+   "start": 2011,
+   "years": 5.5,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT02815397",
+   "title": "DA-EPOCH-Rituximab/Metformin (RM) for Double Hit Lymphoma",
+   "start": 2016,
+   "years": 0.41,
+   "status": "terminated",
+   "words": "Poor accrual",
+   "reasons": [
+    "slow recruitment"
+   ]
+  },
+  {
+   "id": "NCT01336062",
+   "title": "Trial of ABI-007 Plus S-1 as Second-line Chemotherapy in Advanced Gastric Cancer Patients",
+   "start": 2011,
+   "years": 1.67,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT00792363",
+   "title": "Irinotecan and Panitumumab as 3rd Line Treatment for mCRC Without KRAS Mutations",
+   "start": 2008,
+   "years": 2.75,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT01917942",
+   "title": "Radiotherapy With Humidification in Head And Neck Cancer",
+   "start": 2008,
+   "years": 5.17,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT01212822",
+   "title": "Bevacizumab and Combination Chemotherapy Before Surgery in Treating Patients With Locally Advanced Esophageal or Stomach Cancer",
+   "start": 2011,
+   "years": 6.69,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT00936221",
+   "title": "Comparison of AZD6244 in Combination With Dacarbazine Versus (vs) Dacarbazine Alone in BRAF Mutation Positive Melanoma Patients",
+   "start": 2009,
+   "years": 5.34,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT02191878",
+   "title": "Safety, Pharmacokinetics and Preliminary Anti-Tumor Activity of Intravenous TKM-080301 in Subjects With Advanced Hepatocellular Carcinoma",
+   "start": 2014,
+   "years": 2.08,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT02662309",
+   "title": "Preoperative MPDL3280A in Transitional Cell Carcinoma of the Bladder",
+   "start": 2016,
+   "years": 4.36,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT00743938",
+   "title": "A Comparison Between BMS-690514 and Erlotinib in Patients Who Were Previously Treated for NSCLC",
+   "start": 2009,
+   "years": 3.25,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT01930162",
+   "title": "Safety and Tolerability of HSC835 in Patients With Hematological Malignancies Undergoing Single Umbilical Cord Blood Transplant",
+   "start": 2014,
+   "years": 1.89,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT01441336",
+   "title": "Laparoscopic Gastrectomy for Advanced Gastric Cancer",
+   "start": 2008,
+   "years": 6.66,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT03440515",
+   "title": "Management of Imatinib-associated Severe Skin Rash in Patients With Gastrointestinal Stromal Tumor",
+   "start": 2014,
+   "years": 2.83,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT01216033",
+   "title": "Exploratory Study of Breast Cancer With ABY025",
+   "start": 2010,
+   "years": 0.75,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT03081858",
+   "title": "Proliposomal Intravesical Paclitaxel for Treatment of Low-Grade, Stage Ta, Non Muscle Invasive Bladder Cancer",
+   "start": 2018,
+   "years": 3.22,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT02611323",
+   "title": "A Study of Obinutuzumab, Rituximab, Polatuzumab Vedotin, and Venetoclax in Relapsed or Refractory Follicular Lymphoma (FL) or Diffuse Large B-Cell Lymphoma (DLBCL)",
+   "start": 2016,
+   "years": 6.4,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT00668863",
+   "title": "Study Of Sunitinib With FOLFIRI In Colorectal Cancer",
+   "start": 2008,
+   "years": 2.34,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT02453737",
+   "title": "A Study of Accelerated 3 Fraction Photon,Proton or Brachytherapy for Early Invasive and Noninvasive Breast Ca",
+   "start": 2015,
+   "years": 7.27,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT02349386",
+   "title": "Maintaining Suppression of Testosterone With Transdermal Estradiol Gel",
+   "start": 2015,
+   "years": 2.53,
+   "status": "terminated",
+   "words": "Inability to recruit patients",
+   "reasons": [
+    "slow recruitment"
+   ]
+  },
+  {
+   "id": "NCT00955721",
+   "title": "A Study of Combination of Gemcitabine, Oxaliplatin (GEMOX)-Sorafenib in Patients With Advanced Biliary Tract Cancer",
+   "start": 2009,
+   "years": 4.91,
+   "status": "terminated",
+   "words": "Lack of Funding",
+   "reasons": [
+    "funding"
+   ]
+  },
+  {
+   "id": "NCT03973333",
+   "title": "Safety and Efficacy of IMC-C103C as Monotherapy and in Combination With Atezolizumab",
+   "start": 2019,
+   "years": 0.0,
+   "status": "withdrawn",
+   "words": "Study withdrawn by Sponsor",
+   "reasons": [
+    "sponsor or business decision"
+   ]
+  },
+  {
+   "id": "NCT01421472",
+   "title": "A Trial of Preoperative MM-121 With Paclitaxel in HER2-negative Breast Cancer",
+   "start": 2011,
+   "years": 2.83,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT01939223",
+   "title": "Colorectal Cancer Treated With Adjuvant Regorafenib Versus Placebo After Curative Treatment of Liver Metastases in a Randomized, Double-blind, Placebo-Controlled Phase-III STudy",
+   "start": 2013,
+   "years": 2.74,
+   "status": "terminated",
+   "words": null,
+   "reasons": [
+    "not stated"
+   ]
+  },
+  {
+   "id": "NCT02043288",
+   "title": "Combination Therapy With NC-6004 and Gemcitabine Versus Gemcitabine Alone in Pancreatic Cancer",
+   "start": 2014,
+   "years": 5.91,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT01840007",
+   "title": "Pilot Study Evaluating the Efficacy and Safety of Metformin in Melanoma",
+   "start": 2011,
+   "years": 4.22,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT01383928",
+   "title": "Study of Oral IXAZOMIB in Combination With Lenalidomide and Dexamethasone in Participants With Newly Diagnosed Multiple Myeloma",
+   "start": 2011,
+   "years": 6.08,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT00973362",
+   "title": "Clinical Evaluation of the APTIMA® HPV Assay Using the TIGRIS® System",
+   "start": 2008,
+   "years": 6.08,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT02085603",
+   "title": "SarCaBon: A Randomised Phase II Trial of Saracatinib Versus Placebo for Cancer-induced Bone Pain",
+   "start": 2014,
+   "years": 3.89,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT00673504",
+   "title": "First-Line Gemcitabine Chemotherapy With Our Without Sunitinib In Advanced or Metastatic Pancreatic Cancer",
+   "start": 2008,
+   "years": 3.58,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT01013740",
+   "title": "Lapatinib in Combination With Vinorelbine",
+   "start": 2009,
+   "years": 6.26,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT02200757",
+   "title": "Efficacy and Safety of Aldoxorubicin Compared to Topotecan in Subjects With Metastatic Small Cell Lung Cancer",
+   "start": 2015,
+   "years": 2.07,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT00787267",
+   "title": "Phase II Study of Dasatinib in Previously Treated Patients With Advanced NSCLC",
+   "start": 2008,
+   "years": 4.75,
+   "status": "terminated",
+   "words": "Poor accrual",
+   "reasons": [
+    "slow recruitment"
+   ]
+  },
+  {
+   "id": "NCT04079517",
+   "title": "Karolinska Interventional Study of Mammograhic Density (Karisma-1)",
+   "start": 2015,
+   "years": 1.0,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT02196961",
+   "title": "Adjuvant Therapy of Completely Resected Merkel Cell Carcinoma With Immune Checkpoint Blocking Antibodies vs Observation",
+   "start": 2014,
+   "years": 10.25,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT02941601",
+   "title": "A Study of Gemcitabine-Carboplatin Plus Necitumumab (LY3012211) in Chemotherapy-Naïve Participants With Locally Advanced or Metastatic Squamous Non-Small Cell Lung Cancer (NSCLC)",
+   "start": 2016,
+   "years": 0.0,
+   "status": "withdrawn",
+   "words": "This was a strategic decision for business planning purposes and not out of concern for patient safety.",
+   "reasons": [
+    "sponsor or business decision"
+   ]
+  },
+  {
+   "id": "NCT00680901",
+   "title": "LOGiC - Lapatinib Optimization Study in ErbB2 (HER2) Positive Gastric Cancer: A Phase III Global, Blinded Study Designed to Evaluate Clinical Endpoints and Safety of Chemotherapy Plus Lapatinib",
+   "start": 2008,
+   "years": 16.33,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT00737438",
+   "title": "Pre-operative Chemotherapy Plus Bevacizumab With Early Salvage Therapy Based on PET Assessment of Response in Patients With Locally Advanced But Resectable Gastric and GEJ Adenocarcinoma",
+   "start": 2008,
+   "years": 6.5,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT00781781",
+   "title": "Alemtuzumab Use (MabCampath®) in Hematopoietic Transplant of Unrelated Donor With Reduced Intensity Conditioning",
+   "start": 2008,
+   "years": 3.42,
+   "status": "terminated",
+   "words": "Inability to recruit the number of patients established in the study protocol (34 of 40)",
+   "reasons": [
+    "slow recruitment"
+   ]
+  },
+  {
+   "id": "NCT01590082",
+   "title": "Doxycycline, Temozolomide and Ipilimumab in Melanoma",
+   "start": 2012,
+   "years": 2.66,
+   "status": "terminated",
+   "words": "Accrual slow due to alternate trials and treatment options.",
+   "reasons": [
+    "slow recruitment"
+   ]
+  },
+  {
+   "id": "NCT01574092",
+   "title": "Irinotecan in Combination With Cisplatin in Pediatric Patients With Unfavorable Prognosis Gliomas",
+   "start": 2009,
+   "years": 5.33,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT01824615",
+   "title": "Sunitinib® in Patients With Recurrent Ovarian Clear Cell Carcinoma",
+   "start": 2013,
+   "years": 3.0,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT02861859",
+   "title": "Individualised Versus Standard Care for Breast Cancer Patients at High-risk for Chemotherapy-induced Nausea and Vomiting The ILIAD Study",
+   "start": 2016,
+   "years": 3.06,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT02993198",
+   "title": "A Prospective Study of Breast Cancer Patients With Abnormal Strain Imaging",
+   "start": 2015,
+   "years": 10.67,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT00685633",
+   "title": "Bicalutamide With or Without Enzastaurin in Treating Patients With Prostate Cancer",
+   "start": 2008,
+   "years": 0.0,
+   "status": "withdrawn",
+   "words": null,
+   "reasons": [
+    "not stated"
+   ]
+  },
+  {
+   "id": "NCT02513667",
+   "title": "Ceritinib in Combination With Stereotactic Ablative Radiation Metastatic Lung Adenocarcinoma",
+   "start": 2015,
+   "years": 5.57,
+   "status": "terminated",
+   "words": "The study was terminated after UTSW was informed by Novartis that further support for the study would not be provided",
+   "reasons": [
+    "sponsor or business decision"
+   ]
+  },
+  {
+   "id": "NCT00924326",
+   "title": "CAR T Cell Receptor Immunotherapy for Patients With B-cell Lymphoma",
+   "start": 2009,
+   "years": 12.75,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT01694966",
+   "title": "The Safety and Efficacy of Methylene Blue MMX® Modified Release Tablets Administered to Subjects Undergoing Screening or Surveillance Colonoscopy",
+   "start": 2013,
+   "years": 3.08,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT00623558",
+   "title": "Cetuximab as Induction Treatment in Head and Neck Squamous Cell Carcinoma (HNSCC)",
+   "start": 2008,
+   "years": 5.33,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  },
+  {
+   "id": "NCT01228331",
+   "title": "Clofarabine or High-Dose Cytarabine and Pegaspargase in Children with ALL",
+   "start": 2010,
+   "years": 14.14,
+   "status": "completed",
+   "words": null,
+   "reasons": []
+  }
+ ]
+}

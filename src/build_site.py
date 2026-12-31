@@ -1,4 +1,6 @@
-"""Write the one-page static site from the saved result files."""
+"""Write the interactive one-page site from the saved result files.
+
+index.html and data.js are generated here. style.css and app.js are written by hand."""
 import datetime as dt
 import json
 from html import escape
@@ -31,6 +33,29 @@ def interval(low, high):
     return f"{pct(low)} to {pct(high)}"
 
 
+def share_curve():
+    """Of the riskiest 5%, 10%, ... of test trials: how many, and how many stopped early."""
+    t = pd.read_csv(REPORTS / "test_predictions.csv").sort_values("predicted_risk", ascending=False, kind="stable")
+    counts = [(p, round(len(t) * p / 100)) for p in range(5, 101, 5)]
+    return [[p, n, int(t.stopped_early.head(n).sum())] for p, n in counts]
+
+
+def page_data(quality, test, reasons):
+    """Everything app.js draws."""
+    trials = pd.read_csv(ROOT / "data" / "powerbi" / "trials.csv")
+    trials = trials[trials["Is finished"] == 1]
+    levels = [sorted(trials[c].unique()) for c in ("Phase", "Sponsor", "Cancer type")]
+    cube = trials.groupby(["Phase", "Sponsor", "Cancer type"])["Is stopped early"].agg(["size", "sum"])
+    order = reasons[reasons.cut == "all"].sort_values("share", ascending=False).group
+    return {"trials": json.loads((REPORTS / "site_sample.json").read_text(encoding="utf-8"))["trials"],
+            "reasons": {c: [[r.group, round(r.share, 5), round(r.ci_low, 5), round(r.ci_high, 5)]
+                            for r in reasons[reasons.cut == c].set_index("group", drop=False).loc[order].itertuples()]
+                        for c in ("all", "industry", "universities")},
+            "levels": levels, "overall": quality["share_stopped_early"], "testBase": test["test_base_rate"],
+            "cube": [[*(lv.index(v) for lv, v in zip(levels, key)), int(n), int(k)]
+                     for key, n, k in cube.itertuples()], "risk": share_curve()}
+
+
 def build():
     quality = json.loads((REPORTS / "data_quality.json").read_text())
     test = json.loads((REPORTS / "test_results.json").read_text())
@@ -51,6 +76,10 @@ def build():
     phase = explore[explore.breakdown == "phase"].sort_values("share", ascending=False)
     model, base = test["models"][test["chosen"]], test["models"]["average"]
     only = india.loc["India only"]
+    sample = json.loads((REPORTS / "site_sample.json").read_text(encoding="utf-8"))
+    stopped = [t for t in sample["trials"] if t["status"] != "completed"]
+    withdrawn = int(reasons[reasons.cut == "withdrawn"].trials.iloc[0])
+    slow_sample = sum("slow recruitment" in t["reasons"] for t in stopped)
     date = dt.datetime.fromisoformat(quality["downloaded_at_utc"])
 
     reason_rows = [(r.group[0].upper() + r.group[1:], r.share, interval(r.ci_low, r.ci_high), "")
@@ -76,33 +105,94 @@ def build():
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header>
-<h1>Which Phase 2-3 cancer trials are likely to stop early, and why?</h1>
-<p class="lead">About three in ten finished trials stopped early, and slow recruitment is the reason sponsors give most often. Details known at registration predict it only weakly.</p>
+<body class="no-js">
+<script>document.body.className = "";</script>
+<div class="story">
+<div class="steps">
+<section class="step">
+<h1>Which cancer trials stop early, and why?</h1>
+<p>Each line is a real Phase 2-3 cancer trial, running from its start to its end. All 100 are over. Some were completed and some stopped early.</p>
+<div class="guess">
+<label for="guess">How many of the 100 stopped early?</label>
+<output id="guess-out" for="guess">50</output>
+<input id="guess" type="range" min="0" max="100" value="50">
+<button id="reveal" type="button">Show the answer</button>
+</div>
+<p class="code"><a href="https://github.com/harisankar-work/cancer-trials-early-stopping">See the code on GitHub</a></p>
+</section>
+<section class="step" id="answer">
+<p id="feedback" role="status"></p>
+<h2>{len(stopped)} of these 100 stopped early</h2>
+<p>Across all {quality['cohort']:,} finished trials that started in 2008-2020, it is {pct(quality['share_stopped_early'])}.</p>
 <p class="note">Stopped early means terminated or withdrawn. It says nothing about whether a treatment works. This is not a medical tool.</p>
-<p><a href="https://github.com/harisankar-work/cancer-trials-early-stopping">See the code on GitHub</a></p>
-<dl class="numbers">
-<div><dt>finished trials studied, started 2008-2020</dt><dd>{quality['cohort']:,}</dd></div>
-<div><dt>stopped early ({quality['stopped_early']:,} trials)</dt><dd>{pct(quality['share_stopped_early'])}</dd></div>
-<div><dt>of stopped trials cite slow recruitment</dt><dd>{pct(slow.share)}</dd></div>
-</dl>
-</header>
+</section>
+<section class="step">
+<h2>{sample['counts']['WITHDRAWN']} ended before anyone joined</h2>
+<p>These withdrawn trials are the circles at the start line. In the full data there are {withdrawn:,} of them.</p>
+</section>
+<section class="step">
+<h2>{slow_sample} say recruitment was too slow</h2>
+<p>It is the reason sponsors give most often, in {pct(slow.share)} of all {labels['stopped']:,} stopped trials.</p>
+<p class="note">The 100 trials are a random sample with the same mix of outcomes as the full data. Every percentage on this page comes from the full data.</p>
+</section>
+</div>
+<div class="stage" data-step="0">
+<svg id="lanes" role="img" aria-label="One hundred trials drawn as lines from start to end. Use the Previous and Next buttons to read about each one."></svg>
+<div class="detail">
+<div aria-live="polite"><p class="title" id="title">Point at a line to see the trial behind it</p><p id="facts"></p></div>
+<div class="pager"><button id="previous" type="button">Previous</button><button id="next" type="button">Next</button></div>
+</div>
+</div>
+</div>
 <main>
 <section>
-<h2>What sponsors say</h2>
-<p>Industry and universities give different reasons. Business decisions account for {pct(reason('industry', 'sponsor or business decision').share)} of stopped industry trials, against {pct(reason('universities', 'sponsor or business decision').share)} for universities, hospitals and others. For slow recruitment it is {pct(reason('industry', 'slow recruitment').share)} against {pct(reason('universities', 'slow recruitment').share)}.</p>
+<h2>Companies and universities give different reasons</h2>
+<p>Business decisions account for {pct(reason('industry', 'sponsor or business decision').share)} of stopped industry trials, against {pct(reason('universities', 'sponsor or business decision').share)} for universities, hospitals and others. For slow recruitment it is {pct(reason('industry', 'slow recruitment').share)} against {pct(reason('universities', 'slow recruitment').share)}.</p>
+<div class="live">
+<fieldset class="choice"><legend>Show stopped trials run by</legend>
+<label><input type="radio" name="cut" value="all" checked><span>Everyone</span></label>
+<label><input type="radio" name="cut" value="industry"><span>Industry</span></label>
+<label><input type="radio" name="cut" value="universities"><span>Universities, hospitals and others</span></label>
+</fieldset>
+<svg id="reasons" class="chart" role="img" aria-label="Bar chart of stated reasons. The table below has the same numbers."></svg>
+<p class="note" id="reasons-key"></p>
+</div>
+<p class="note">A trial can give more than one reason. Keyword rules did the grouping. They match {pct(labels['exact_match_on_200'], 0)} of 200 labels {labels['label_origin']}.</p>
+<details><summary>See the numbers for all stopped trials</summary>
 {bar_table("Share of stopped trials giving each reason", "Reason", reason_rows, "95% interval")}
-<p class="note">Of {labels['stopped']:,} stopped trials. A trial can give more than one reason. Keyword rules did the grouping. They match {pct(labels['exact_match_on_200'], 0)} of 200 labels {labels['label_origin']}.</p>
+</details>
 </section>
 <section>
-<h2>Earlier phases stop more often</h2>
+<h2>Compare groups of trials</h2>
+<p>Earlier phases stopped more often than Phase 3. Pick any mix to see how it compares with all finished trials.</p>
+<div class="live">
+<div class="picks">
+<label for="pick-phase">Phase<select id="pick-phase"><option value="">Any phase</option></select></label>
+<label for="pick-sponsor">Run by<select id="pick-sponsor"><option value="">Anyone</option></select></label>
+<label for="pick-cancer">Cancer type<select id="pick-cancer"><option value="">Any cancer type</option></select></label>
+</div>
+<button id="clear" type="button">Show all trials</button>
+<p class="answer" id="group-text" role="status"></p>
+<svg id="group" class="chart" role="img" aria-label="The chosen group's share on a scale, next to the share for all trials."></svg>
+<p class="note">Dot: the group's share. Band: 95% interval.</p>
+</div>
+<p class="note">These are associations, not causes, and not a forecast for any one trial. Small groups can look high or low by chance.</p>
+<details><summary>See the numbers by phase</summary>
 {bar_table("Share of finished trials that stopped early, by phase", "Phase", phase_rows, "95% interval and trials")}
-<p class="note">These are associations, not causes. Phases also differ in other ways, such as who runs the trial.</p>
+</details>
 </section>
 <section>
-<h2>Can it be predicted at registration?</h2>
-<p>Only weakly. Among the 10% of trials the model ranked riskiest, {pct(model['precision_top10']['value'])} stopped early, against {pct(test['test_base_rate'])} of all test trials. That may help decide which trials to look at first. It is not good enough to judge a single trial.</p>
+<h2>Can it be predicted at registration? Only weakly</h2>
+<p>A model ranked {test['test_trials']:,} later trials by risk, using only details known when each was registered. Among the riskiest 10%, {pct(model['precision_top10']['value'])} stopped early, against {pct(test['test_base_rate'])} of all test trials.</p>
+<div class="live">
+<div class="riskier"><label for="risk-slider">Look only at the trials ranked riskiest</label>
+<input id="risk-slider" type="range" min="5" max="100" step="5" value="10"></div>
+<p class="answer" id="risk-text" role="status"></p>
+<svg id="risk" class="chart" role="img" aria-label="Line chart: share that stopped early among the riskiest trials, falling towards the average as more trials are included."></svg>
+<p class="note">A strong model would start near 100% on the left. The vertical scale starts at 30%.</p>
+</div>
+<p>That may help decide which trials to look at first. It is not good enough to judge a single trial.</p>
+<details><summary>See the full test results</summary>
 <table class="plain"><caption>Results on {test['test_trials']:,} later trials, with 95% intervals</caption>
 <thead><tr><th scope="col">Measure</th><th scope="col">Always predict the average</th><th scope="col">Model (boosted trees)</th></tr></thead>
 <tbody>
@@ -112,6 +202,7 @@ def build():
 {score("Brier score (lower is better)", "brier")}
 </tbody></table>
 <p class="note">Trained on trials started 2008-2015, chosen on 2016-2017 and tested once on 2018-2020. Its predicted risks average {pct(test['mean_predicted'])}, which is too low, so use the ranking and not the percentage. A simpler logistic regression scored about the same.</p>
+</details>
 </section>
 <section>
 <h2>Trials with Indian sites</h2>
@@ -133,16 +224,22 @@ def build():
 <section>
 <h2>The Power BI report</h2>
 <p>The full report has five pages. The first two can be filtered, for example by phase or sponsor.</p>
+<div class="pictures">
 <figure><a href="images/overview.jpg"><img src="images/overview.jpg" width="1456" height="822" loading="lazy" alt="Overview page of the report: cards for finished trials and share stopped early, and charts by phase, sponsor, cancer type and start year"></a><figcaption>Overview. Select the picture to see it full size.</figcaption></figure>
 <figure><a href="images/reasons.jpg"><img src="images/reasons.jpg" width="1456" height="822" loading="lazy" alt="Reasons page of the report: stated reasons ranked, industry against universities, and a table of sponsors' own words"></a><figcaption>Reasons for stopping early.</figcaption></figure>
+</div>
 </section>
 </main>
-<footer><p class="note">Not a medical tool. Differences are associations, not causes.</p></footer>
+<footer><p>Not a medical tool. Differences are associations, not causes.</p><p><a href="https://github.com/harisankar-work/cancer-trials-early-stopping">See the code on GitHub</a></p></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
 """
     SITE.mkdir(exist_ok=True)
     (SITE / "index.html").write_text(html, encoding="utf-8", newline="\n")
+    data = json.dumps(page_data(quality, test, reasons), ensure_ascii=False, separators=(",", ":"))
+    (SITE / "data.js").write_text(f"window.DATA = {data};\n", encoding="utf-8", newline="\n")
     print(f"Wrote {SITE / 'index.html'}")
 
 

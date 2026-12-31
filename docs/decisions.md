@@ -63,6 +63,13 @@
 - **A local review page** (`src/review_page.py`) saves answers beside the AI drafts and never changes the drafts, so both can be compared.
 - **The draft can be hidden** until asked for, so it does not sway the reviewer.
 
+## Interactive website
+
+- **100 real trials open the page**, drawn like a swimmer plot. They are a random sample with the same mix of outcomes as the full data (`src/site_sample.py`). Percentages always come from the full data.
+- **Line lengths use actual end dates.** Finished trials without one could not be picked. Withdrawn trials have no length, since nobody had joined.
+- **No libraries or outside files.** Plain SVG and JavaScript, so it stays free and loads nothing from other sites. Tables hold the same main numbers without JavaScript.
+- **Groups under 30 trials show no share**, as in the rest of the project.
+
 ## Follow-up: sponsor history and competition
 
 - **Tried because the first model lacked information**, not because of its settings. Rules were written into `src/followup.py` before any score was seen.

@@ -1,0 +1,204 @@
+// Draws the interactive pictures from data.js. Every number comes from the saved result files.
+"use strict";
+const $ = s => document.querySelector(s), D = window.DATA;
+const pct = (x, d = 1) => (100 * x).toFixed(d) + "%", num = n => n.toLocaleString("en-GB");
+const cap = s => s[0].toUpperCase() + s.slice(1);
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.append(e);
+  return e;
+}
+function clear(svg, w, h) { svg.replaceChildren(); svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.style.height = h + "px"; }
+
+/* 1. One hundred real trials */
+const stage = $(".stage"), lanesSvg = $("#lanes"), T = D.trials, LAST = Math.ceil(Math.max(...T.map(t => t.years)));
+const isStopped = t => t.status !== "completed", isSlow = t => t.reasons.includes("slow recruitment");
+const shuffled = T.map((_, i) => i);
+const grouped = [...shuffled].sort((a, b) => isStopped(T[b]) - isStopped(T[a]) || T[b].years - T[a].years);
+let step = 0, order = shuffled, lanes = [], size = {}, current = null, guess = 50;
+
+function drawLanes() {
+  const w = lanesSvg.clientWidth, h = lanesSvg.clientHeight;
+  if (!w || !h) return;
+  const animate = !lanes.length;
+  size = { top: 24, gap: (h - 34) / T.length, x: y => 8 + y / LAST * (w - 16) };
+  lanesSvg.replaceChildren(); lanesSvg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  for (let y = 0; y <= LAST; y += 5) {
+    el("line", { class: "tick", x1: size.x(y), x2: size.x(y), y1: 20, y2: h }, lanesSvg);
+    el("text", { x: size.x(y) + (y ? 0 : -6), y: 13, "text-anchor": y ? "middle" : "start" }, lanesSvg, y ? `${y} years` : "Start");
+  }
+  lanes = T.map((t, i) => {
+    const g = el("g", { class: `lane ${isStopped(t) ? "stopped" : "completed"} ${t.status}${isSlow(t) ? " slow" : ""}` }, lanesSvg);
+    const x0 = size.x(0), x1 = size.x(t.years), r = Math.min(3, size.gap * .42);
+    if (t.status === "withdrawn") el("circle", { cx: x0, cy: 0, r }, g);
+    else {
+      const run = el("line", { class: "run", x1: 0, x2: x1 - x0, y1: 0, y2: 0 }, el("g", { transform: `translate(${x0})` }, g));
+      if (animate) run.style.animationDelay = i * 6 + "ms"; else run.style.animation = "none";
+      el("line", { class: "end", x1, x2: x1, y1: -r - 1, y2: r + 1 }, g);
+    }
+    return g;
+  });
+  const count = T.filter(isStopped).length;
+  for (const [text, row, css] of [[`Stopped early: ${count}`, 2.6, "is-stopped"], [`Completed: ${T.length - count}`, T.length - 1, ""]])
+    el("text", { class: "group-name " + css, x: w - 8, y: size.top + row * size.gap, "text-anchor": "end" }, lanesSvg, text);
+  place();
+}
+function place() {
+  order.forEach((i, row) => {
+    lanes[i].style.transform = `translateY(${size.top + (row + .5) * size.gap}px)`;
+    lanes[i].style.transitionDelay = row * 3 + "ms";
+    lanes[i].classList.toggle("guessed", row < guess);
+    lanes[i].classList.toggle("on", i === current);
+  });
+}
+function setStep(n) {
+  if (n === step) return;
+  step = n; stage.dataset.step = n; order = n ? grouped : shuffled; place();
+  if (current !== null) show(current);
+}
+function show(i) {
+  current = i;
+  lanes.forEach((g, k) => g.classList.toggle("on", k === i));
+  const t = T[i], link = document.createElement("a");
+  link.href = "https://clinicaltrials.gov/study/" + t.id; link.textContent = t.id; link.target = "_blank"; link.rel = "noopener";
+  $("#title").textContent = t.title;
+  if (!step) $("#facts").replaceChildren(`Started ${t.start}. `, link);     // do not give the answer away
+  else {
+    const how = { completed: `completed after ${t.years.toFixed(1)} years`, terminated: `stopped early after ${t.years.toFixed(1)} years`,
+                  withdrawn: "withdrawn before anyone joined" }[t.status];
+    const why = isStopped(t) ? (t.words ? ` The sponsor wrote: “${t.words.length > 150 ? t.words.slice(0, 147).trimEnd() + "..." : t.words}”` : " The sponsor gave no reason.") : "";
+    $("#facts").replaceChildren(`Started ${t.start}, ${how}. `, link, why);
+  }
+}
+const pick = e => {
+  const y = e.clientY - lanesSvg.getBoundingClientRect().top, row = Math.floor((y - size.top) / size.gap);
+  if (row >= 0 && row < T.length && order[row] !== current) show(order[row]);
+};
+lanesSvg.addEventListener("pointermove", pick); lanesSvg.addEventListener("pointerdown", pick);
+const move = by => {
+  // Move among the trials this step is about.
+  const pool = order.filter(i => step === 2 ? T[i].status === "withdrawn" : step === 3 ? isSlow(T[i]) : true);
+  const at = pool.indexOf(current);
+  show(pool[at < 0 ? 0 : (at + by + pool.length) % pool.length]);
+};
+$("#next").onclick = () => move(1); $("#previous").onclick = () => move(-1);
+const slider = $("#guess");
+slider.oninput = () => { guess = +slider.value; $("#guess-out").textContent = guess; place(); };
+$("#reveal").onclick = () => {
+  const real = T.filter(isStopped).length, off = guess - real;
+  $("#feedback").textContent = `You guessed ${guess}. ` + (off === 0 ? "Exactly right." : Math.abs(off) <= 5 ? "Very close." : off > 0 ? "Fewer than you thought." : "More than you thought.");
+  $("#answer").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: innerWidth > 820 ? "center" : "start" });
+};
+const steps = [...document.querySelectorAll(".step")];
+function onScroll() {
+  const phone = innerWidth <= 820, mark = innerHeight * (phone ? .8 : .55);
+  let n = 0; steps.forEach((s, i) => { if (s.getBoundingClientRect().top < mark) n = i; });
+  setStep(n);
+}
+addEventListener("scroll", onScroll, { passive: true });
+
+/* 2. Reasons */
+let cut = "all";
+const reasonsSvg = $("#reasons"), names = D.reasons.all.map(r => r[0]);
+function drawReasons() {
+  const w = reasonsSvg.clientWidth, narrow = w < 620, row = narrow ? 50 : 36, left = narrow ? 0 : 230, right = narrow ? 4 : 64;
+  const scale = v => v / .55 * (w - left - right);
+  const fresh = reasonsSvg.dataset.w !== String(w);
+  if (fresh) {
+    clear(reasonsSvg, w, names.length * row + 4); reasonsSvg.dataset.w = w;
+    names.forEach((n, i) => {
+      const g = el("g", { transform: `translate(0 ${i * row})`, "data-name": n }, reasonsSvg), y = narrow ? 22 : 8;
+      el("text", { class: "strong", x: narrow ? 0 : left - 12, y: narrow ? 14 : 23, "text-anchor": narrow ? "start" : "end" }, g, cap(n));
+      el("rect", { class: "move bar", x: left, y, height: 20, width: 0, fill: "var(--violet)", rx: 2 }, g);
+      el("line", { class: "move range", y1: y + 10, y2: y + 10, stroke: "var(--ink)", "stroke-width": 1.5 }, g);
+      el("line", { class: "all", y1: y - 3, y2: y + 23, stroke: "var(--stop)", "stroke-width": 2.5 }, g);
+      el("text", { class: "value strong", x: w, y: narrow ? 14 : y + 15, "text-anchor": "end" }, g);
+    });
+  }
+  const all = Object.fromEntries(D.reasons.all.map(r => [r[0], r[1]]));
+  for (const [n, share, low, high] of D.reasons[cut]) {
+    const g = reasonsSvg.querySelector(`[data-name="${n}"]`), q = c => g.querySelector(c);
+    q(".bar").style.width = Math.max(1, scale(share)) + "px";
+    q(".range").setAttribute("x1", left + scale(low)); q(".range").setAttribute("x2", left + scale(high));
+    q(".all").setAttribute("x1", left + scale(all[n])); q(".all").setAttribute("x2", left + scale(all[n]));
+    q(".all").style.opacity = cut === "all" ? 0 : 1;
+    q(".value").textContent = pct(share);
+  }
+  $("#reasons-key").textContent = cut === "all" ? "Thin line: 95% interval." : "Thin line: 95% interval. Pink mark: all stopped trials.";
+}
+document.querySelectorAll("[name=cut]").forEach(r => r.onchange = () => { cut = r.value; drawReasons(); });
+
+/* 3. Compare groups */
+const groupSvg = $("#group"), selects = ["phase", "sponsor", "cancer"].map(k => $("#pick-" + k));
+selects.forEach((s, i) => { D.levels[i].forEach((n, k) => s.add(new Option(n, k))); s.onchange = drawGroup; });
+function wilson(k, n) {
+  const z = 1.959964, p = k / n, d = 1 + z * z / n, m = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d;
+  return [m - h, m + h];
+}
+function drawGroup() {
+  const w = groupSvg.clientWidth, x = v => 6 + v / .8 * (w - 24);
+  if (groupSvg.dataset.w !== String(w)) {
+    clear(groupSvg, w, 128); groupSvg.dataset.w = w;
+    for (let v = 0; v <= .8001; v += .2) {
+      el("line", { class: "tick", x1: x(v), x2: x(v), y1: 34, y2: 100 }, groupSvg);
+      el("text", { x: x(v), y: 120, "text-anchor": v ? "middle" : "start" }, groupSvg, pct(v, 0));
+    }
+    el("rect", { id: "band", class: "move", y: 52, height: 30, x: 0, fill: "var(--violet)", opacity: .28 }, groupSvg);
+    el("line", { x1: x(D.overall), x2: x(D.overall), y1: 26, y2: 100, stroke: "var(--ink)", "stroke-width": 2 }, groupSvg);
+    el("text", { class: "strong", x: x(D.overall), y: 18, "text-anchor": "middle" }, groupSvg, `All trials ${pct(D.overall)}`);
+    el("circle", { id: "dot", class: "move", cy: 67, cx: 0, r: 10, fill: "var(--violet)", stroke: "#fff", "stroke-width": 2 }, groupSvg);
+  }
+  const want = selects.map(s => s.value === "" ? null : +s.value);
+  let n = 0, k = 0;
+  for (const c of D.cube) if (want.every((v, i) => v === null || c[i] === v)) { n += c[3]; k += c[4]; }
+  const enough = n >= 30, [low, high] = n ? wilson(k, n) : [0, 0];
+  $("#band").style.opacity = $("#dot").style.opacity = enough ? "" : 0;
+  if (enough) {
+    $("#band").style.x = x(low) + "px"; $("#band").style.width = x(high) - x(low) + "px"; $("#dot").style.cx = x(k / n) + "px";
+  }
+  $("#group-text").textContent = !n ? "No finished trials match. Choose a broader group."
+    : !enough ? `Only ${n} finished ${n === 1 ? "trial matches" : "trials match"}. That is too few to show a share, so choose a broader group.`
+    : `${pct(k / n)} of ${num(n)} trials stopped early. The 95% interval is ${pct(low)} to ${pct(high)}.`;
+}
+$("#clear").onclick = () => { selects.forEach(s => s.value = ""); drawGroup(); };
+
+/* 4. Riskiest trials first */
+const riskSvg = $("#risk"), risk = $("#risk-slider");
+function drawRisk() {
+  const w = riskSvg.clientWidth, h = 280, at = +risk.value, x = v => 44 + (v - 5) / 95 * (w - 60), y = v => 244 - (v - .3) / .25 * 220;
+  if (riskSvg.dataset.w !== String(w)) {
+    clear(riskSvg, w, h); riskSvg.dataset.w = w;
+    for (const v of [.3, .4, .5]) {
+      el("line", { class: "tick", x1: 44, x2: w - 16, y1: y(v), y2: y(v) }, riskSvg);
+      el("text", { x: 38, y: y(v) + 4, "text-anchor": "end" }, riskSvg, pct(v, 0));
+    }
+    for (const v of [5, 25, 50, 75, 100]) el("text", { x: x(v), y: 268, "text-anchor": v === 100 ? "end" : "middle" }, riskSvg, v === 100 ? "All trials" : v + "%");
+    el("line", { x1: 44, x2: w - 16, y1: y(D.testBase), y2: y(D.testBase), stroke: "var(--ink)", "stroke-width": 2 }, riskSvg);
+    el("text", { class: "strong", x: w - 16, y: y(D.testBase) + 20, "text-anchor": "end" }, riskSvg, `Average ${pct(D.testBase)}`);
+    el("polyline", { points: D.risk.map(r => `${x(r[0])},${y(r[2] / r[1])}`).join(" "), fill: "none", stroke: "var(--stop)", "stroke-width": 3, "stroke-linejoin": "round" }, riskSvg);
+    el("line", { id: "risk-line", stroke: "var(--stop)", "stroke-width": 1.5, y1: 20, y2: 244 }, riskSvg);
+    el("circle", { id: "risk-dot", r: 9, fill: "var(--stop)", stroke: "#fff", "stroke-width": 2 }, riskSvg);
+  }
+  const [, n, k] = D.risk.find(r => r[0] === at);
+  $("#risk-line").setAttribute("x1", x(at)); $("#risk-line").setAttribute("x2", x(at));
+  $("#risk-dot").setAttribute("cx", x(at)); $("#risk-dot").setAttribute("cy", y(k / n));
+  risk.setAttribute("aria-valuetext", at + "%");
+  $("#risk-text").textContent = at === 100 ? `Across all ${num(n)} test trials, ${pct(k / n)} stopped early.`
+    : `Of the ${at}% ranked riskiest, ${num(k)} of ${num(n)} stopped early. That is ${pct(k / n)}, against ${pct(D.testBase)} of all test trials.`;
+}
+risk.oninput = drawRisk;
+riskSvg.addEventListener("pointermove", e => {
+  const b = riskSvg.getBoundingClientRect(), v = 5 * Math.round((5 + (e.clientX - b.left - 44) / (b.width - 60) * 95) / 5);
+  if (v >= 5 && v <= 100 && v !== +risk.value) { risk.value = v; drawRisk(); }
+});
+
+let width = 0, height = 0;
+function drawAll() {
+  const w = lanesSvg.clientWidth, h = lanesSvg.clientHeight;
+  if (w !== width || Math.abs(h - height) > 1) { width = w; height = h; drawLanes(); }
+  drawReasons(); drawGroup(); drawRisk(); onScroll();
+}
+drawAll();
+addEventListener("resize", drawAll);

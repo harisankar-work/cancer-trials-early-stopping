@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 
 from src.build_site import SITE
-from src.config import REPORTS
+from src.config import PROCESSED, REPORTS
 
 pytestmark = pytest.mark.skipif(not (SITE / "index.html").exists(), reason="not built yet")
 
@@ -24,11 +24,52 @@ def rows(caption):
             for r in body.split("</tr>") if "<th" in r]
 
 
+def data():
+    text = (SITE / "data.js").read_text(encoding="utf-8")
+    return json.loads(text.removeprefix("window.DATA = ").rstrip().removesuffix(";"))
+
+
 def test_headline_numbers():
     q = json.loads((REPORTS / "data_quality.json").read_text())
-    shown = re.findall(r"<dd>(.*?)</dd>", page())
-    slow = pd.read_csv(REPORTS / "stop_reasons.csv").query("cut == 'all' and group == 'slow recruitment'").share.item()
-    assert shown == [f"{q['cohort']:,}", f"{q['stopped_early'] / q['cohort']:.1%}", f"{slow:.1%}"]
+    text = unescape(re.sub("<.*?>", "", page()))
+    r = pd.read_csv(REPORTS / "stop_reasons.csv").set_index(["cut", "group"])
+    assert f"all {q['cohort']:,} finished trials that started in 2008-2020, it is {q['stopped_early'] / q['cohort']:.1%}" in text
+    assert f"in {r.share['all', 'slow recruitment']:.1%} of all {q['stopped_early']:,} stopped trials" in text
+    assert f"there are {r.trials['withdrawn', 'slow recruitment']:,} of them" in text
+
+
+def test_sample_is_real_and_has_the_same_mix():
+    c = pd.read_parquet(PROCESSED / "cohort.parquet").set_index("nct_id")
+    trials, text = data()["trials"], unescape(re.sub("<.*?>", "", page()))
+    assert len({t["id"] for t in trials}) == 100
+    for t in trials:
+        r = c.loc[t["id"]]
+        assert (t["title"], t["start"], t["status"]) == (r.title, r.start_year, r.post_status.lower())
+        assert t["words"] is None or t["words"] == r.post_why_stopped
+    for status, share in (c.post_status.value_counts() / len(c)).items():
+        assert sum(t["status"] == status.lower() for t in trials) == round(100 * share)
+    stopped = [t for t in trials if t["status"] != "completed"]
+    assert f"{len(stopped)} of these 100 stopped early" in text
+    assert f"{sum(t['status'] == 'withdrawn' for t in trials)} ended before anyone joined" in text
+    assert f"{sum('slow recruitment' in t['reasons'] for t in stopped)} say recruitment was too slow" in text
+
+
+def test_interactive_numbers_match_saved_files():
+    d = data()
+    r = pd.read_csv(REPORTS / "stop_reasons.csv").set_index(["cut", "group"])
+    for cut, rows_ in d["reasons"].items():
+        assert len(rows_) == 11
+        for name, *numbers in rows_:
+            assert numbers == pytest.approx(r.loc[(cut, name), ["share", "ci_low", "ci_high"]].tolist(), abs=1e-4)
+    e = pd.read_csv(REPORTS / "exploration.csv", encoding="utf-8-sig")
+    for i, breakdown in enumerate(("phase", "sponsor class", "cancer type")):
+        for g in e[e.breakdown == breakdown].itertuples():
+            hit = [c for c in d["cube"] if d["levels"][i][c[i]] == g.group]
+            assert (sum(c[3] for c in hit), sum(c[4] for c in hit)) == (g.trials, g.stopped), g.group
+    t = json.loads((REPORTS / "test_results.json").read_text())
+    curve = {p: (n, k) for p, n, k in d["risk"]}
+    assert curve[10] == (t["top10"]["trials"], t["top10"]["stopped"])
+    assert curve[100][0] == t["test_trials"] and curve[100][1] / curve[100][0] == pytest.approx(d["testBase"])
 
 
 def test_charts_match_saved_files():
@@ -47,9 +88,13 @@ def test_bars_are_drawn_to_scale():
         assert len(pairs) >= 4 and all(abs(float(w) - 100 * float(v) / top) < 0.6 for w, v in pairs)
 
 
-def test_page_is_static_and_files_exist():
+def test_page_loads_nothing_from_elsewhere():
     h = page()
-    assert not re.search(r"<script|<iframe|<form|https?://(?!clinicaltrials\.gov/|github\.com/harisankar-work/cancer-trials-early-stopping\b)", h)
+    assert not re.search(r"<iframe|<form|https?://(?!clinicaltrials\.gov/|github\.com/harisankar-work/cancer-trials-early-stopping\b)", h)
+    assert re.findall(r'<script src="(.*?)"', h) == ["data.js", "app.js"]
+    code = (SITE / "app.js").read_text(encoding="utf-8")
+    assert not re.search(r"fetch\(|XMLHttp|localStorage|cookie|innerHTML|import\s", code)
+    assert set(re.findall(r"https?://[^\"/]+", code)) == {"http://www.w3.org", "https://clinicaltrials.gov"}
     for f in re.findall(r'(?:src|href)="([^":#]+)"', h):
         assert (SITE / f).exists(), f
 
