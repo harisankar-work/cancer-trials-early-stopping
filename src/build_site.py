@@ -81,6 +81,7 @@ def build():
 <h1>Which Phase 2-3 cancer trials are likely to stop early, and why?</h1>
 <p class="lead">About three in ten finished trials stopped early, and slow recruitment is the reason sponsors give most often. Details known at registration predict it only weakly.</p>
 <p class="note">Stopped early means terminated or withdrawn. It says nothing about whether a treatment works. This is not a medical tool.</p>
+<p><a href="https://github.com/harisankar-work/cancer-trials-early-stopping">See the code on GitHub</a></p>
 <dl class="numbers">
 <div><dt>finished trials studied, started 2008-2020</dt><dd>{quality['cohort']:,}</dd></div>
 <div><dt>stopped early ({quality['stopped_early']:,} trials)</dt><dd>{pct(quality['share_stopped_early'])}</dd></div>

@@ -49,7 +49,7 @@ def test_bars_are_drawn_to_scale():
 
 def test_page_is_static_and_files_exist():
     h = page()
-    assert not re.search(r"<script|<iframe|<form|https?://(?!clinicaltrials\.gov/)", h)
+    assert not re.search(r"<script|<iframe|<form|https?://(?!clinicaltrials\.gov/|github\.com/harisankar-work/cancer-trials-early-stopping\b)", h)
     for f in re.findall(r'(?:src|href)="([^":#]+)"', h):
         assert (SITE / f).exists(), f
 
