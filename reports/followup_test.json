@@ -1,0 +1,138 @@
+{
+  "chosen": {
+    "features": "base + both",
+    "columns": [
+      "phase",
+      "sponsor_class",
+      "cancer_type",
+      "allocation",
+      "intervention_model",
+      "masking",
+      "primary_purpose",
+      "sex",
+      "has_collaborators",
+      "n_arms",
+      "n_intervention_types",
+      "n_criteria",
+      "eligibility_length",
+      "min_age",
+      "has_max_age",
+      "max_age",
+      "uses_drug",
+      "uses_biological",
+      "uses_radiation",
+      "uses_procedure",
+      "uses_device",
+      "uses_behavioral",
+      "sponsor_trials",
+      "sponsor_ended",
+      "sponsor_stop_gap",
+      "similar_new",
+      "similar_open",
+      "sponsor_similar_open"
+    ],
+    "model": "boosted_trees",
+    "params": {
+      "learning_rate": 0.04,
+      "max_iter": 150,
+      "max_leaf_nodes": 16,
+      "min_samples_leaf": 60,
+      "l2_regularization": 5.0
+    }
+  },
+  "test_trials": 3298,
+  "base_rate": 0.38114008489993934,
+  "models": {
+    "first model": {
+      "pr_auc": {
+        "value": 0.432150881944811,
+        "ci": [
+          0.40690537468277943,
+          0.4597012786844337
+        ]
+      },
+      "roc_auc": {
+        "value": 0.5630657441307609,
+        "ci": [
+          0.5430311053450126,
+          0.5816631587901593
+        ]
+      },
+      "brier": {
+        "value": 0.24594696363840374,
+        "ci": [
+          0.23767602031016025,
+          0.2534561071804558
+        ]
+      },
+      "precision_top10": {
+        "value": 0.48484848484848486,
+        "ci": [
+          0.42424242424242425,
+          0.5393939393939394
+        ]
+      }
+    },
+    "with new features": {
+      "pr_auc": {
+        "value": 0.4211914268758157,
+        "ci": [
+          0.3971418642758258,
+          0.447169668736727
+        ]
+      },
+      "roc_auc": {
+        "value": 0.5496098867410605,
+        "ci": [
+          0.5296179091669386,
+          0.5681144987261728
+        ]
+      },
+      "brier": {
+        "value": 0.25153069419661434,
+        "ci": [
+          0.24291039570724002,
+          0.25950885616331637
+        ]
+      },
+      "precision_top10": {
+        "value": 0.4666666666666667,
+        "ci": [
+          0.41515151515151516,
+          0.5181818181818182
+        ]
+      }
+    }
+  },
+  "gain": {
+    "pr_auc": {
+      "value": -0.010959455068995316,
+      "ci": [
+        -0.030083464503546077,
+        0.006491391832894172
+      ]
+    },
+    "roc_auc": {
+      "value": -0.013455857389700454,
+      "ci": [
+        -0.03174096358251909,
+        0.0035099871962754655
+      ]
+    },
+    "brier": {
+      "value": 0.005583730558210598,
+      "ci": [
+        0.0034126920805250633,
+        0.007944476991007863
+      ]
+    },
+    "precision_top10": {
+      "value": -0.018181818181818188,
+      "ci": [
+        -0.0757575757575758,
+        0.04242424242424242
+      ]
+    }
+  },
+  "mean_predicted": 0.2550987244664269
+}

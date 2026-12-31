@@ -1,0 +1,122 @@
+{
+  "margin": 0.01,
+  "chosen": {
+    "features": "base + both",
+    "columns": [
+      "phase",
+      "sponsor_class",
+      "cancer_type",
+      "allocation",
+      "intervention_model",
+      "masking",
+      "primary_purpose",
+      "sex",
+      "has_collaborators",
+      "n_arms",
+      "n_intervention_types",
+      "n_criteria",
+      "eligibility_length",
+      "min_age",
+      "has_max_age",
+      "max_age",
+      "uses_drug",
+      "uses_biological",
+      "uses_radiation",
+      "uses_procedure",
+      "uses_device",
+      "uses_behavioral",
+      "sponsor_trials",
+      "sponsor_ended",
+      "sponsor_stop_gap",
+      "similar_new",
+      "similar_open",
+      "sponsor_similar_open"
+    ],
+    "model": "boosted_trees",
+    "params": {
+      "learning_rate": 0.04,
+      "max_iter": 150,
+      "max_leaf_nodes": 16,
+      "min_samples_leaf": 60,
+      "l2_regularization": 5.0
+    }
+  },
+  "validation": {
+    "base": {
+      "model": "boosted_trees",
+      "roc_auc": 0.5900203393478756,
+      "pr_auc": 0.36076228428761237,
+      "roc_auc_gain": 0.0,
+      "roc_auc_gain_ci": [
+        0.0,
+        0.0
+      ],
+      "helps": null,
+      "roc_auc_by_year": {
+        "2012": 0.5935575055493895,
+        "2013": 0.5944755713219958,
+        "2014": 0.5824916337085488,
+        "2015": 0.5552276689642048,
+        "2016": 0.5864393418765411,
+        "2017": 0.5904040147376445
+      }
+    },
+    "base + sponsor history": {
+      "model": "boosted_trees",
+      "roc_auc": 0.5978164833798367,
+      "pr_auc": 0.3790864096218862,
+      "roc_auc_gain": 0.007796144031961161,
+      "roc_auc_gain_ci": [
+        -0.013741745867681034,
+        0.030273955606215604
+      ],
+      "helps": false,
+      "roc_auc_by_year": {
+        "2012": 0.612715038845727,
+        "2013": 0.6260315007384175,
+        "2014": 0.5956698103640605,
+        "2015": 0.593877242618354,
+        "2016": 0.5861041489806094,
+        "2017": 0.6177753779697625
+      }
+    },
+    "base + competition": {
+      "model": "boosted_trees",
+      "roc_auc": 0.595044092826544,
+      "pr_auc": 0.3722720209624971,
+      "roc_auc_gain": 0.005023753478668458,
+      "roc_auc_gain_ci": [
+        -0.012073886102973433,
+        0.023539786268355997
+      ],
+      "helps": false,
+      "roc_auc_by_year": {
+        "2012": 0.6061563540510544,
+        "2013": 0.6144128438970174,
+        "2014": 0.5606226549031539,
+        "2015": 0.5669126515717567,
+        "2016": 0.5892084731374054,
+        "2017": 0.5988362342777285
+      }
+    },
+    "base + both": {
+      "model": "boosted_trees",
+      "roc_auc": 0.6021123252666767,
+      "pr_auc": 0.3786506065806672,
+      "roc_auc_gain": 0.012091985918801118,
+      "roc_auc_gain_ci": [
+        -0.008643059246354648,
+        0.034129225895957786
+      ],
+      "helps": true,
+      "roc_auc_by_year": {
+        "2012": 0.6162839900110988,
+        "2013": 0.6112346036144396,
+        "2014": 0.5917824426190719,
+        "2015": 0.5962013662096776,
+        "2016": 0.5797994906415491,
+        "2017": 0.6312425358912463
+      }
+    }
+  }
+}

@@ -62,3 +62,9 @@
 
 - **A local review page** (`src/review_page.py`) saves answers beside the AI drafts and never changes the drafts, so both can be compared.
 - **The draft can be hidden** until asked for, so it does not sway the reviewer.
+
+## Follow-up: sponsor history and competition
+
+- **Tried because the first model lacked information**, not because of its settings. Rules were written into `src/followup.py` before any score was seen.
+- **Not adopted.** It passed the 0.01 rule on 2016-2017 but scored lower on 2018-2020. See `reports/followup.md`.
+- **No second try on the same test years.** Keeping only the feature that held up would mean choosing on the test data.

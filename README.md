@@ -37,6 +37,8 @@ Tested on 3,298 later trials. Brackets show 95% intervals.
 
 Higher is better, except for the Brier score. The two models are about equal. Boosted trees stay the chosen model because switching now would mean choosing on the test data.
 
+**Follow-up:** adding each sponsor's track record and the number of competing trials looked useful on 2016-2017, but test ROC-AUC went from 0.563 to 0.550, so I kept the first model. See the [follow-up](reports/followup.md).
+
 ## Limits
 
 - **Edited records:** the registry shows the latest version of each record, so some fields may have changed after registration. How often is not measured.

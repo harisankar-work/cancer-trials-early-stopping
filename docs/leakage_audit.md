@@ -25,6 +25,7 @@ happens has not been measured: that needs the record history.
 |---|---|---|
 | Start year | Known at registration, but recent years over-represent stopped trials because unfinished ones are missing | Left out: gain below the 0.01 rule |
 | Registered after start | Start dates get edited, and withdrawn trials often keep a planned date | Left out: gain below the 0.01 rule |
+| Sponsor history and competition | They use other trials' outcomes and end dates, so each counts only from the day it was known. Withdrawn trials count from their last update, because their end dates are often only planned | Left out: did not help on the test years |
 
 ## Banned
 
