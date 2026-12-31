@@ -69,6 +69,7 @@
 - **Line lengths use actual end dates.** Finished trials without one could not be picked. Withdrawn trials have no length, since nobody had joined.
 - **The clock puts every trial on the same start day**, so it shows time since each trial began, not calendar dates.
 - **The dots show all 16,109 finished trials.** They are drawn from saved group counts, so a dot has no name attached.
+- **The game uses 40 random pairs of test trials**, one stopped and one completed (`src/site_game.py`). ROC-AUC is the share of such pairs the model ranks correctly, so the game shows what 0.563 feels like. A first random draw had the model right on 29 of 40, which flattered it. The set now holds 23 it gets right and 17 it gets wrong, matching the full test data.
 - **Dark mode follows the device** until the visitor chooses. Its colours were checked separately for colour blindness.
 - **No libraries or outside files.** Plain SVG and JavaScript, so it stays free and loads nothing from other sites. Tables hold the same main numbers without JavaScript.
 - **Groups under 30 trials show no share**, as in the rest of the project.

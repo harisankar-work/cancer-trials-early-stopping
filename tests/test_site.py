@@ -72,6 +72,23 @@ def test_interactive_numbers_match_saved_files():
     assert curve[100][0] == t["test_trials"] and curve[100][1] / curve[100][0] == pytest.approx(d["testBase"])
 
 
+def test_game_uses_real_test_pairs():
+    d = data()
+    p = pd.read_csv(REPORTS / "test_predictions.csv").set_index("nct_id")
+    ids = [t["id"] for pair in d["pairs"] for t in pair]
+    assert len(d["pairs"]) == 40 and len(set(ids)) == 80
+    for pair in d["pairs"]:
+        assert sorted(t["stopped"] for t in pair) == [0, 1] and pair[0]["risk"] != pair[1]["risk"]
+        for t in pair:
+            assert (t["stopped"], t["risk"]) == (p.stopped_early[t["id"]], p.predicted_risk[t["id"]])
+    model_right = sum(max(pair, key=lambda t: t["risk"])["stopped"] for pair in d["pairs"])
+    assert model_right == round(40 * d["auc"])
+    # ROC-AUC really is the share of pairs ranked the right way round, with ties worth half.
+    stopped, completed = (p.predicted_risk[p.stopped_early == v].to_numpy() for v in (1, 0))
+    wins = sum((s > completed).sum() + (s == completed).sum() / 2 for s in stopped)
+    assert wins / (len(stopped) * len(completed)) == pytest.approx(d["auc"], abs=1e-3)
+
+
 def test_charts_match_saved_files():
     r = pd.read_csv(REPORTS / "stop_reasons.csv").query("cut == 'all'")
     assert {x[0].lower(): x[2] for x in rows("giving each reason")} == {g.lower(): f"{s:.1%}" for g, s in zip(r.group, r.share)}

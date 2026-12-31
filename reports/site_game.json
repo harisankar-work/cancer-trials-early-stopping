@@ -1,0 +1,1126 @@
+{
+ "pairs": [
+  [
+   {
+    "id": "NCT03778294",
+    "title": "18F-DOPA-PET/MRI Scan in Imaging Elderly Patients With Newly Diagnosed Grade IV Malignant Glioma or Glioblastoma During Planning for a Short Course of Proton Beam Radiation Therapy",
+    "start": 2019,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Brain and nerve",
+    "arms": 1,
+    "criteria": 14,
+    "years": 4.67,
+    "stopped": 0,
+    "risk": 0.3232
+   },
+   {
+    "id": "NCT04581824",
+    "title": "Efficacy Comparison of Dostarlimab Plus Chemotherapy Versus Pembrolizumab Plus Chemotherapy in Participants With Metastatic Non-squamous Non-small Cell Lung Cancer (NSCLC)",
+    "start": 2020,
+    "phase": "Phase 2",
+    "sponsor": "Industry",
+    "cancer": "Lung",
+    "arms": 2,
+    "criteria": 46,
+    "years": 3.81,
+    "stopped": 1,
+    "risk": 0.1962
+   }
+  ],
+  [
+   {
+    "id": "NCT03808610",
+    "title": "Low-Intensity Chemotherapy and Venetoclax in Treating Patients With Relapsed or Refractory B- or T-Cell Acute Lymphoblastic Leukemia",
+    "start": 2019,
+    "phase": "Phase 1/2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Blood: leukaemia and related",
+    "arms": 1,
+    "criteria": 33,
+    "years": 7.09,
+    "stopped": 1,
+    "risk": 0.3587
+   },
+   {
+    "id": "NCT03985007",
+    "title": "CDIAG Regimen in the Treatment of Relapsed or Refractory Acute Myeloid Leukemia",
+    "start": 2018,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Blood: leukaemia and related",
+    "arms": 1,
+    "criteria": 2,
+    "years": 3.2,
+    "stopped": 0,
+    "risk": 0.154
+   }
+  ],
+  [
+   {
+    "id": "NCT03487549",
+    "title": "Cantharidin and Occlusion in Verruca Epithelium",
+    "start": 2018,
+    "phase": "Phase 2",
+    "sponsor": "Industry",
+    "cancer": "Other, unclear or not cancer",
+    "arms": 1,
+    "criteria": 30,
+    "years": 1.3,
+    "stopped": 0,
+    "risk": 0.2551
+   },
+   {
+    "id": "NCT03207334",
+    "title": "iCare4: Genomic Signatures With Midostaurin in Acute Myeloid Leukemia (UF-HEM-004)",
+    "start": 2018,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Blood: leukaemia and related",
+    "arms": 1,
+    "criteria": 35,
+    "years": 0.0,
+    "stopped": 1,
+    "risk": 0.2895
+   }
+  ],
+  [
+   {
+    "id": "NCT03837353",
+    "title": "A Parallel Arm Phase 1b/2a Study of DKN-01 as Monotherapy or in Combination With Docetaxel for the Treatment of Advanced Prostate Cancer With Elevated DKK1",
+    "start": 2019,
+    "phase": "Phase 1/2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Prostate",
+    "arms": 4,
+    "criteria": 53,
+    "years": 3.47,
+    "stopped": 1,
+    "risk": 0.2392
+   },
+   {
+    "id": "NCT05316818",
+    "title": "Triplet (FOLFOXIRI) vs. Doublet (FOLFOX or FOLFIRI) Regimen as a 1st Line Treatment in Metastatic Colorectal Carcinoma",
+    "start": 2018,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Colorectal and anal",
+    "arms": 2,
+    "criteria": 6,
+    "years": 3.23,
+    "stopped": 0,
+    "risk": 0.1383
+   }
+  ],
+  [
+   {
+    "id": "NCT03473574",
+    "title": "Durvalumab and Tremelimumab With Gemcitabine or Gemcitabine/Cisplatin Compared to Gemcitabine/Cisplatin in CCA Patients",
+    "start": 2018,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "More than one organ type",
+    "arms": 5,
+    "criteria": 42,
+    "years": 3.87,
+    "stopped": 0,
+    "risk": 0.1522
+   },
+   {
+    "id": "NCT04260009",
+    "title": "Pharmacokinetics, Safety, and Efficacy of Brigatinib Monotherapy in Pediatric and Young Adult Participants With ALK+ Anaplastic Large Cell Lymphoma, Inflammatory Myofibroblastic Tumors or Other Solid Tumors",
+    "start": 2020,
+    "phase": "Phase 1/2",
+    "sponsor": "Industry",
+    "cancer": "Blood: lymphoma",
+    "arms": 3,
+    "criteria": 32,
+    "years": 0.0,
+    "stopped": 1,
+    "risk": 0.2878
+   }
+  ],
+  [
+   {
+    "id": "NCT04139057",
+    "title": "EBV-Specific Anti-PD1 TCR-T Cells in the Treatment of EBV-Positive NHSCC",
+    "start": 2019,
+    "phase": "Phase 1/2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Head, neck and thyroid",
+    "arms": 1,
+    "criteria": 19,
+    "years": 6.88,
+    "stopped": 0,
+    "risk": 0.2793
+   },
+   {
+    "id": "NCT04442022",
+    "title": "A Study of Rituximab-Gemcitabine-Dexamethasone-Platinum (R-GDP) With or Without Selinexor in Patients With Relapsed/Refractory Diffuse Large B-cell Lymphoma",
+    "start": 2020,
+    "phase": "Phase 2/3",
+    "sponsor": "Industry",
+    "cancer": "Blood: lymphoma",
+    "arms": 6,
+    "criteria": 45,
+    "years": 5.97,
+    "stopped": 1,
+    "risk": 0.2228
+   }
+  ],
+  [
+   {
+    "id": "NCT03487016",
+    "title": "First-line Therapy in Metastatic PDAC",
+    "start": 2019,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Liver, bile duct and pancreas",
+    "arms": 3,
+    "criteria": 38,
+    "years": 5.52,
+    "stopped": 0,
+    "risk": 0.2797
+   },
+   {
+    "id": "NCT04266301",
+    "title": "Study of Efficacy and Safety of MBG453 in Combination With Azacitidine in Subjects With Intermediate, High or Very High Risk Myelodysplastic Syndrome (MDS) as Per IPSS-R, or Chronic Myelomonocytic Leukemia-2 (CMML-2)",
+    "start": 2020,
+    "phase": "Phase 3",
+    "sponsor": "Industry",
+    "cancer": "Blood: leukaemia and related",
+    "arms": 2,
+    "criteria": 17,
+    "years": 4.32,
+    "stopped": 1,
+    "risk": 0.1971
+   }
+  ],
+  [
+   {
+    "id": "NCT03291054",
+    "title": "Epacadostat and Pembrolizumab in Patients With GIST",
+    "start": 2018,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Sarcoma",
+    "arms": 1,
+    "criteria": 47,
+    "years": 2.47,
+    "stopped": 1,
+    "risk": 0.2008
+   },
+   {
+    "id": "NCT05414461",
+    "title": "Efficacy of Combination Immunotherapy in Patients With Metastatic Colorectal Cancer",
+    "start": 2019,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Colorectal and anal",
+    "arms": 1,
+    "criteria": 4,
+    "years": 3.14,
+    "stopped": 0,
+    "risk": 0.3116
+   }
+  ],
+  [
+   {
+    "id": "NCT04029857",
+    "title": "Nutritional Supplementation in Reducing Complications in Patients With Locally Advanced Esophageal Cancer Undergoing Chemotherapy, Radiation Therapy, and/or Surgery",
+    "start": 2019,
+    "phase": "Phase 3",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Stomach and oesophagus",
+    "arms": 2,
+    "criteria": 12,
+    "years": 0.0,
+    "stopped": 1,
+    "risk": 0.1927
+   },
+   {
+    "id": "NCT04082364",
+    "title": "Combination Margetuximab, Retifanlimab, Tebotelimab, and Chemotherapy Phase 2/3 Trial in HER2+ Gastric/GEJ Cancer",
+    "start": 2019,
+    "phase": "Phase 2/3",
+    "sponsor": "Industry",
+    "cancer": "Stomach and oesophagus",
+    "arms": 5,
+    "criteria": 16,
+    "years": 5.48,
+    "stopped": 0,
+    "risk": 0.1911
+   }
+  ],
+  [
+   {
+    "id": "NCT03783442",
+    "title": "A Study of Tislelizumab (BGB-A317) in Combination With Chemotherapy as First Line Treatment in Participants With Advanced Esophageal Squamous Cell Carcinoma",
+    "start": 2018,
+    "phase": "Phase 3",
+    "sponsor": "Industry",
+    "cancer": "Stomach and oesophagus",
+    "arms": 2,
+    "criteria": 11,
+    "years": 5.7,
+    "stopped": 0,
+    "risk": 0.2165
+   },
+   {
+    "id": "NCT04162665",
+    "title": "Pre-operative Adaptive Short Court Radiation Therapy in Gastric Cancer",
+    "start": 2020,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Stomach and oesophagus",
+    "arms": 1,
+    "criteria": 19,
+    "years": 4.77,
+    "stopped": 1,
+    "risk": 0.3067
+   }
+  ],
+  [
+   {
+    "id": "NCT04398927",
+    "title": "Systemic Chemotherapy Plus PD-1 for Metastasis ICC",
+    "start": 2020,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Other, unclear or not cancer",
+    "arms": 1,
+    "criteria": 14,
+    "years": 0.0,
+    "stopped": 1,
+    "risk": 0.2743
+   },
+   {
+    "id": "NCT04103879",
+    "title": "US Study of UM171-Expanded CB in Patients With High Risk Leukemia/Myelodysplasia",
+    "start": 2020,
+    "phase": "Phase 2",
+    "sponsor": "Industry",
+    "cancer": "Blood: leukaemia and related",
+    "arms": 1,
+    "criteria": 23,
+    "years": 5.29,
+    "stopped": 0,
+    "risk": 0.2405
+   }
+  ],
+  [
+   {
+    "id": "NCT04475939",
+    "title": "Placebo-controlled Study Comparing Niraparib Plus Pembrolizumab Versus Placebo Plus Pembrolizumab as Maintenance Therapy in Participants With Advanced/Metastatic Non-Small Cell Lung Cancer",
+    "start": 2020,
+    "phase": "Phase 3",
+    "sponsor": "Industry",
+    "cancer": "Lung",
+    "arms": 2,
+    "criteria": 26,
+    "years": 5.4,
+    "stopped": 0,
+    "risk": 0.2277
+   },
+   {
+    "id": "NCT04460807",
+    "title": "Exemestane in Hormone Receptor Positive High Grade Ovarian Cancer",
+    "start": 2020,
+    "phase": "Phase 3",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Gynaecological",
+    "arms": 2,
+    "criteria": 15,
+    "years": 3.2,
+    "stopped": 1,
+    "risk": 0.2438
+   }
+  ],
+  [
+   {
+    "id": "NCT03921073",
+    "title": "Study of T-VEC in Locally Advanced Cutaneous Angiosarcoma",
+    "start": 2019,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Sarcoma",
+    "arms": 1,
+    "criteria": 41,
+    "years": 2.11,
+    "stopped": 1,
+    "risk": 0.302
+   },
+   {
+    "id": "NCT03703310",
+    "title": "Study of Patidegib Topical Gel, 2%, for the Reduction of Disease Burden of Persistently Developing Basal Cell Carcinomas (BCCs) in Subjects With Basal Cell Nevus Syndrome (Gorlin Syndrome)",
+    "start": 2019,
+    "phase": "Phase 3",
+    "sponsor": "Industry",
+    "cancer": "Skin",
+    "arms": 2,
+    "criteria": 37,
+    "years": 1.86,
+    "stopped": 0,
+    "risk": 0.2087
+   }
+  ],
+  [
+   {
+    "id": "NCT04106700",
+    "title": "Prophylaxis With Apixaban in Transplant Eligible Patients With Multiple Myeloma Receiving Induction Therapy With IMiDs",
+    "start": 2019,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Blood: myeloma",
+    "arms": 1,
+    "criteria": 29,
+    "years": 1.48,
+    "stopped": 1,
+    "risk": 0.2786
+   },
+   {
+    "id": "NCT03789097",
+    "title": "Vaccination With Flt3L, Radiation, and Poly-ICLC",
+    "start": 2019,
+    "phase": "Phase 1/2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "More than one organ type",
+    "arms": 1,
+    "criteria": 25,
+    "years": 6.47,
+    "stopped": 0,
+    "risk": 0.3588
+   }
+  ],
+  [
+   {
+    "id": "NCT03423264",
+    "title": "PROGRESS Trial - Prophylactic Gabapentin for Relief of Symptoms and Improved Swallowing",
+    "start": 2018,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Head, neck and thyroid",
+    "arms": 2,
+    "criteria": 6,
+    "years": 0.0,
+    "stopped": 1,
+    "risk": 0.2434
+   },
+   {
+    "id": "NCT03743766",
+    "title": "Nivolumab, BMS-936558 in Combination With Relatlimab, BMS-986016 in Patients With Metastatic Melanoma Naïve to Prior Immunotherapy in the Metastatic Setting",
+    "start": 2019,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Skin",
+    "arms": 3,
+    "criteria": 8,
+    "years": 6.26,
+    "stopped": 0,
+    "risk": 0.258
+   }
+  ],
+  [
+   {
+    "id": "NCT03492138",
+    "title": "Ixazomib, ONC201, and Dexamethasone in Relapsed/Refractory Multiple Myeloma",
+    "start": 2018,
+    "phase": "Phase 1/2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Blood: myeloma",
+    "arms": 1,
+    "criteria": 21,
+    "years": 1.8,
+    "stopped": 1,
+    "risk": 0.3481
+   },
+   {
+    "id": "NCT05694728",
+    "title": "A Phase II Trial Evaluate the Immunogenicity and Safety Profile of HPV Vaccine",
+    "start": 2020,
+    "phase": "Phase 2",
+    "sponsor": "Industry",
+    "cancer": "Other, unclear or not cancer",
+    "arms": 2,
+    "criteria": 30,
+    "years": 0.68,
+    "stopped": 0,
+    "risk": 0.1618
+   }
+  ],
+  [
+   {
+    "id": "NCT04426825",
+    "title": "A Study of Atezolizumab in Combination With Bevacizumab in Patients With EGFR Mutation Positive Stage IIIB-IV Non-Squamous Non-Small Cell Lung Cancer",
+    "start": 2020,
+    "phase": "Phase 2",
+    "sponsor": "Industry",
+    "cancer": "Lung",
+    "arms": 1,
+    "criteria": 45,
+    "years": 2.42,
+    "stopped": 0,
+    "risk": 0.2938
+   },
+   {
+    "id": "NCT04561817",
+    "title": "To Evaluate the Safety and Efficacy of Ipatasertib (GDC-0068) in Combination With Paclitaxel in Platinum-resistant Recurrent Epithelial Ovarian Cancer",
+    "start": 2020,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Gynaecological",
+    "arms": 2,
+    "criteria": 51,
+    "years": 0.0,
+    "stopped": 1,
+    "risk": 0.3248
+   }
+  ],
+  [
+   {
+    "id": "NCT03730012",
+    "title": "A Study of ASP2215 (Gilteritinib) Combined With Atezolizumab in Patients With Relapsed or Treatment Refractory FMS-like Tyrosine Kinase (FLT3) Mutated Acute Myeloid Leukemia (AML)",
+    "start": 2019,
+    "phase": "Phase 1/2",
+    "sponsor": "Industry",
+    "cancer": "Blood: leukaemia and related",
+    "arms": 2,
+    "criteria": 49,
+    "years": 1.99,
+    "stopped": 0,
+    "risk": 0.3674
+   },
+   {
+    "id": "NCT03698227",
+    "title": "OlaReDo - Olaratumab and Rechallenge With Doxorubicin in Soft Tissue Sarcoma Patients",
+    "start": 2018,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Sarcoma",
+    "arms": 1,
+    "criteria": 38,
+    "years": 1.62,
+    "stopped": 1,
+    "risk": 0.302
+   }
+  ],
+  [
+   {
+    "id": "NCT03924050",
+    "title": "Toripalimab Plus Pemetrexed+Platinus in Advanced Non-small-cell Lungcancer Patients Previsouly Treated EGFR-TKI",
+    "start": 2019,
+    "phase": "Phase 3",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Lung",
+    "arms": 2,
+    "criteria": 28,
+    "years": 5.81,
+    "stopped": 0,
+    "risk": 0.2166
+   },
+   {
+    "id": "NCT03983395",
+    "title": "Study of ISB 1302 (CD3 Bispecific Ab) in HER2-positive Metastatic Breast Cancer",
+    "start": 2020,
+    "phase": "Phase 1/2",
+    "sponsor": "Industry",
+    "cancer": "Breast",
+    "arms": 8,
+    "criteria": 17,
+    "years": 0.29,
+    "stopped": 1,
+    "risk": 0.2718
+   }
+  ],
+  [
+   {
+    "id": "NCT04178642",
+    "title": "The Impact on Hepatic Recurrence After Adjuvant Chemotherapy With Intraarterial Infusion of Idarubicin-Lipiodol",
+    "start": 2020,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Liver, bile duct and pancreas",
+    "arms": 2,
+    "criteria": 33,
+    "years": 0.0,
+    "stopped": 1,
+    "risk": 0.3169
+   },
+   {
+    "id": "NCT04209595",
+    "title": "PLX038 (PEGylated SN38) and Rucaparib in Solid Tumors and Small Cell Cancers",
+    "start": 2020,
+    "phase": "Phase 1/2",
+    "sponsor": "US NIH",
+    "cancer": "Lung",
+    "arms": 5,
+    "criteria": 34,
+    "years": 4.88,
+    "stopped": 0,
+    "risk": 0.4004
+   }
+  ],
+  [
+   {
+    "id": "NCT04652076",
+    "title": "GYNecological Cancers Treated With NETrin mAbs in Combination With Chemotherapy and /or Pembrolizumab",
+    "start": 2020,
+    "phase": "Phase 1/2",
+    "sponsor": "Industry",
+    "cancer": "Gynaecological",
+    "arms": 4,
+    "criteria": 43,
+    "years": 5.92,
+    "stopped": 0,
+    "risk": 0.225
+   },
+   {
+    "id": "NCT03765983",
+    "title": "GDC-0084 in Combination With Trastuzumab for Patients With HER2-Positive Breast Cancer Brain Metastases",
+    "start": 2019,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Breast",
+    "arms": 2,
+    "criteria": 43,
+    "years": 5.22,
+    "stopped": 1,
+    "risk": 0.34
+   }
+  ],
+  [
+   {
+    "id": "NCT03579927",
+    "title": "CAR.CD19-CD28-zeta-2A-iCasp9-IL15-Transduced Cord Blood NK Cells, High-Dose Chemotherapy, and Stem Cell Transplant in Treating Participants With B-cell Lymphoma",
+    "start": 2019,
+    "phase": "Phase 1/2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Blood: lymphoma",
+    "arms": 1,
+    "criteria": 19,
+    "years": 0.0,
+    "stopped": 1,
+    "risk": 0.3603
+   },
+   {
+    "id": "NCT03030248",
+    "title": "Vancomycin for C Difficile NAAT+/EIA- Hematology Oncology Patients",
+    "start": 2018,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Other, unclear or not cancer",
+    "arms": 2,
+    "criteria": 14,
+    "years": 2.08,
+    "stopped": 0,
+    "risk": 0.3104
+   }
+  ],
+  [
+   {
+    "id": "NCT03702179",
+    "title": "Durvalumab Plus Tremelimumab With Concurrent Radiotherapy for Localized Muscle Invasive Bladder Cancer Treated With a Selective Bladder Preservation Approach",
+    "start": 2018,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Kidney, bladder and testis",
+    "arms": 1,
+    "criteria": 30,
+    "years": 3.74,
+    "stopped": 0,
+    "risk": 0.3789
+   },
+   {
+    "id": "NCT04113616",
+    "title": "An Open-Label, Multicenter, Phase 1b/2 Study of the Safety and Efficacy of KRT-232 When Administered Alone and in Combination With Low-Dose Cytarabine (LDAC) or Decitabine in Patients With Acute Myeloid Leukemia (AML)",
+    "start": 2019,
+    "phase": "Phase 1/2",
+    "sponsor": "Industry",
+    "cancer": "Blood: leukaemia and related",
+    "arms": 6,
+    "criteria": 15,
+    "years": 4.01,
+    "stopped": 1,
+    "risk": 0.2877
+   }
+  ],
+  [
+   {
+    "id": "NCT04145193",
+    "title": "Novel Oncology Therapies in Combination With Adjuvant Chemo in High-risk MSS-CRC",
+    "start": 2020,
+    "phase": "Phase 2",
+    "sponsor": "Industry",
+    "cancer": "Colorectal and anal",
+    "arms": 4,
+    "criteria": 31,
+    "years": 0.0,
+    "stopped": 1,
+    "risk": 0.2291
+   },
+   {
+    "id": "NCT04310709",
+    "title": "Combination of Regorafenib and Nivolumab in Unresectable Hepatocellular Carcinoma",
+    "start": 2020,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Liver, bile duct and pancreas",
+    "arms": 1,
+    "criteria": 82,
+    "years": 2.46,
+    "stopped": 0,
+    "risk": 0.2369
+   }
+  ],
+  [
+   {
+    "id": "NCT04297748",
+    "title": "Bioimaging Study of 89Zr-M7824 in NSCLC",
+    "start": 2020,
+    "phase": "Phase 1/2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Lung",
+    "arms": 2,
+    "criteria": 12,
+    "years": 2.5,
+    "stopped": 1,
+    "risk": 0.3582
+   },
+   {
+    "id": "NCT04438005",
+    "title": "A Study of ICP-022 in Patients With R/R DLBCL",
+    "start": 2020,
+    "phase": "Phase 2",
+    "sponsor": "Industry",
+    "cancer": "Blood: lymphoma",
+    "arms": 1,
+    "criteria": 9,
+    "years": 1.6,
+    "stopped": 0,
+    "risk": 0.2026
+   }
+  ],
+  [
+   {
+    "id": "NCT03970694",
+    "title": "Neoadjuvant Chemoradiotherapy Versus Neoadjuvant Chemotherapy For Unresectable Locally Advanced Colon Cancer",
+    "start": 2019,
+    "phase": "Phase 3",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Colorectal and anal",
+    "arms": 2,
+    "criteria": 28,
+    "years": 3.07,
+    "stopped": 1,
+    "risk": 0.2299
+   },
+   {
+    "id": "NCT03609593",
+    "title": "Bendamustine/Rituximab Followed by Venetoclax and Rituximab for Treatment of Chronic Lymphocytic Leukemia",
+    "start": 2018,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Blood: leukaemia and related",
+    "arms": 1,
+    "criteria": 38,
+    "years": 7.21,
+    "stopped": 0,
+    "risk": 0.314
+   }
+  ],
+  [
+   {
+    "id": "NCT03570619",
+    "title": "Immunotherapy in Patients With Metastatic Cancers and CDK12 Mutations",
+    "start": 2018,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Prostate",
+    "arms": 3,
+    "criteria": 20,
+    "years": 5.28,
+    "stopped": 0,
+    "risk": 0.2808
+   },
+   {
+    "id": "NCT03552380",
+    "title": "Study of Entinostat With Nivolumab Plus Ipilimumab in Previously Treated Renal Cell Carcinoma",
+    "start": 2018,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Kidney, bladder and testis",
+    "arms": 1,
+    "criteria": 43,
+    "years": 5.54,
+    "stopped": 1,
+    "risk": 0.3066
+   }
+  ],
+  [
+   {
+    "id": "NCT03674242",
+    "title": "Study of Eryaspase in Combination With Chemotherapy Versus Chemotherapy Alone for the Treatment of TNBC (TRYbeCA-2)",
+    "start": 2019,
+    "phase": "Phase 2/3",
+    "sponsor": "Industry",
+    "cancer": "Breast",
+    "arms": 2,
+    "criteria": 29,
+    "years": 2.8,
+    "stopped": 1,
+    "risk": 0.2791
+   },
+   {
+    "id": "NCT04228601",
+    "title": "A Study of Fluzoparib in Combination With mFOLFIRINOX in Patients With Advanced Pancreatic Cancer",
+    "start": 2020,
+    "phase": "Phase 1/2",
+    "sponsor": "Industry",
+    "cancer": "Liver, bile duct and pancreas",
+    "arms": 2,
+    "criteria": 22,
+    "years": 2.98,
+    "stopped": 0,
+    "risk": 0.3205
+   }
+  ],
+  [
+   {
+    "id": "NCT03428607",
+    "title": "Study of AZD6738 and Olaparib Combination Therapy in Relapsed Small Cell Lung Cancer Patients [SUKSES-N2]",
+    "start": 2018,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Lung",
+    "arms": 1,
+    "criteria": 44,
+    "years": 2.25,
+    "stopped": 0,
+    "risk": 0.2578
+   },
+   {
+    "id": "NCT03729297",
+    "title": "Cabozantinib in Advanced Salivary Gland Cancer Patients",
+    "start": 2018,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Head, neck and thyroid",
+    "arms": 1,
+    "criteria": 23,
+    "years": 1.17,
+    "stopped": 1,
+    "risk": 0.3221
+   }
+  ],
+  [
+   {
+    "id": "NCT03730129",
+    "title": "Humoral Immunodeficiency in CLL and Therapy With Subcutaneous Ig",
+    "start": 2018,
+    "phase": "Phase 2/3",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Blood: leukaemia and related",
+    "arms": 1,
+    "criteria": 8,
+    "years": 1.66,
+    "stopped": 0,
+    "risk": 0.2571
+   },
+   {
+    "id": "NCT03799445",
+    "title": "Ipilimumab, Nivolumab, and Radiation Therapy in Treating Patients With HPV Positive Advanced Oropharyngeal Squamous Cell Carcinoma",
+    "start": 2019,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Head, neck and thyroid",
+    "arms": 1,
+    "criteria": 33,
+    "years": 6.72,
+    "stopped": 1,
+    "risk": 0.3308
+   }
+  ],
+  [
+   {
+    "id": "NCT04103645",
+    "title": "Intra-patient Dose Escalation Study to Investigate Safety and Feasibility of Vactosertib in Treating Anemic MPN Patients",
+    "start": 2019,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Blood: leukaemia and related",
+    "arms": 5,
+    "criteria": 15,
+    "years": 4.63,
+    "stopped": 1,
+    "risk": 0.2476
+   },
+   {
+    "id": "NCT05468892",
+    "title": "Phase II Randomized Study Evaluating the Efficacy of Panitumumab (VEctibix ) and Trifluridine-Tipiracil (LOnsurf) in Pretreated RAS Wild Type Metastatic Colorectal Cancer Patients: the VELO Trial",
+    "start": 2019,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Colorectal and anal",
+    "arms": 2,
+    "criteria": 22,
+    "years": 2.67,
+    "stopped": 0,
+    "risk": 0.2993
+   }
+  ],
+  [
+   {
+    "id": "NCT03841201",
+    "title": "Immunotherapy With Nivolumab in Combination With Lenvatinib for Advanced Stage Hepatocellular Carcinoma",
+    "start": 2019,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Liver, bile duct and pancreas",
+    "arms": 1,
+    "criteria": 52,
+    "years": 3.89,
+    "stopped": 0,
+    "risk": 0.2264
+   },
+   {
+    "id": "NCT03572634",
+    "title": "Phase 1/2 Study of TP-0903 (an Inhibitor of AXL Kinase) in Patients With Previously Treated CLL",
+    "start": 2019,
+    "phase": "Phase 1/2",
+    "sponsor": "Industry",
+    "cancer": "Blood: more than one type",
+    "arms": 2,
+    "criteria": 44,
+    "years": 0.62,
+    "stopped": 1,
+    "risk": 0.3378
+   }
+  ],
+  [
+   {
+    "id": "NCT03997474",
+    "title": "ATL001 in Patients With Metastatic or Recurrent Melanoma",
+    "start": 2019,
+    "phase": "Phase 1/2",
+    "sponsor": "Industry",
+    "cancer": "Skin",
+    "arms": 3,
+    "criteria": 22,
+    "years": 5.05,
+    "stopped": 1,
+    "risk": 0.3533
+   },
+   {
+    "id": "NCT03812705",
+    "title": "Fecal Microbiota Transplantation for Steroid Resistant/Dependent Acute GI GVHD",
+    "start": 2018,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Other, unclear or not cancer",
+    "arms": 1,
+    "criteria": 12,
+    "years": 5.34,
+    "stopped": 0,
+    "risk": 0.2434
+   }
+  ],
+  [
+   {
+    "id": "NCT03697564",
+    "title": "Nivolumab + Cabiralizumab + Gemcitabine in Patients With Stage IV Pancreatic Cancer",
+    "start": 2019,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Liver, bile duct and pancreas",
+    "arms": 1,
+    "criteria": 13,
+    "years": 3.7,
+    "stopped": 0,
+    "risk": 0.3062
+   },
+   {
+    "id": "NCT03824704",
+    "title": "A Study to Evaluate Rucaparib in Combination With Nivolumab in Patients With Selected Solid Tumors (ARIES)",
+    "start": 2019,
+    "phase": "Phase 2",
+    "sponsor": "Industry",
+    "cancer": "Gynaecological",
+    "arms": 1,
+    "criteria": 17,
+    "years": 1.0,
+    "stopped": 1,
+    "risk": 0.258
+   }
+  ],
+  [
+   {
+    "id": "NCT06161792",
+    "title": "Evaluate RCN3028 in Treatment of Drug-Induced VMS in Breast Cancer",
+    "start": 2019,
+    "phase": "Phase 2",
+    "sponsor": "Industry",
+    "cancer": "Breast",
+    "arms": 2,
+    "criteria": 27,
+    "years": 2.45,
+    "stopped": 1,
+    "risk": 0.2519
+   },
+   {
+    "id": "NCT04098068",
+    "title": "Study of MK-3475 (Pembrolizumab) in Patients With Microsatellite Unstable (MSI) Tumors (Cohort D)",
+    "start": 2018,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Other, unclear or not cancer",
+    "arms": 1,
+    "criteria": 33,
+    "years": 7.03,
+    "stopped": 0,
+    "risk": 0.3174
+   }
+  ],
+  [
+   {
+    "id": "NCT03459222",
+    "title": "An Investigational Study of Immunotherapy Combinations in Participants With Solid Cancers That Are Advanced or Have Spread",
+    "start": 2018,
+    "phase": "Phase 1/2",
+    "sponsor": "Industry",
+    "cancer": "Solid tumours, type not given",
+    "arms": 2,
+    "criteria": 7,
+    "years": 6.73,
+    "stopped": 0,
+    "risk": 0.2878
+   },
+   {
+    "id": "NCT04032704",
+    "title": "A Study of Ladiratuzumab Vedotin in Advanced Solid Tumors",
+    "start": 2019,
+    "phase": "Phase 2",
+    "sponsor": "Industry",
+    "cancer": "More than one organ type",
+    "arms": 5,
+    "criteria": 71,
+    "years": 4.14,
+    "stopped": 1,
+    "risk": 0.2231
+   }
+  ],
+  [
+   {
+    "id": "NCT03758729",
+    "title": "Phase II Study of Nivolumab in Combination With Radiation Therapy as Definitive Treatment for Patients With Locally Advanced, Unresectable Head and Neck Mucosal Melanoma.",
+    "start": 2020,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Skin",
+    "arms": 1,
+    "criteria": 28,
+    "years": 0.0,
+    "stopped": 1,
+    "risk": 0.4003
+   },
+   {
+    "id": "NCT04053205",
+    "title": "A Study of Gentuximab + Paclitaxel in Patients With Advanced Gastric or Gastroesophageal Junction Cancer",
+    "start": 2019,
+    "phase": "Phase 1/2",
+    "sponsor": "Industry",
+    "cancer": "Stomach and oesophagus",
+    "arms": 2,
+    "criteria": 30,
+    "years": 0.88,
+    "stopped": 0,
+    "risk": 0.2677
+   }
+  ],
+  [
+   {
+    "id": "NCT03684811",
+    "title": "A Study of FT-2102 in Patients With Advanced Solid Tumors and Gliomas With an IDH1 Mutation",
+    "start": 2018,
+    "phase": "Phase 1/2",
+    "sponsor": "Industry",
+    "cancer": "More than one organ type",
+    "arms": 5,
+    "criteria": 14,
+    "years": 3.61,
+    "stopped": 0,
+    "risk": 0.2924
+   },
+   {
+    "id": "NCT03370185",
+    "title": "Phase 2 Study of Duvelisib in Previously Treated Patients With Chronic Lymphocytic Leukemia /Small Lymphocytic Lymphoma",
+    "start": 2018,
+    "phase": "Phase 2",
+    "sponsor": "Industry",
+    "cancer": "Blood: more than one type",
+    "arms": 1,
+    "criteria": 16,
+    "years": 0.0,
+    "stopped": 1,
+    "risk": 0.2651
+   }
+  ],
+  [
+   {
+    "id": "NCT04196075",
+    "title": "The Effect of Andrographis Paniculata (AP) on Palliative Management of Advanced Esophageal Cancer",
+    "start": 2018,
+    "phase": "Phase 3",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Stomach and oesophagus",
+    "arms": 1,
+    "criteria": 7,
+    "years": 3.33,
+    "stopped": 0,
+    "risk": 0.1809
+   },
+   {
+    "id": "NCT03393000",
+    "title": "Safety and Efficacy Study of Trans Sodium Crocetinate (TSC) in Newly Diagnosed Glioblastoma (GBM) Biopsy-Only Subjects",
+    "start": 2018,
+    "phase": "Phase 3",
+    "sponsor": "Industry",
+    "cancer": "Brain and nerve",
+    "arms": 2,
+    "criteria": 22,
+    "years": 2.81,
+    "stopped": 1,
+    "risk": 0.2076
+   }
+  ],
+  [
+   {
+    "id": "NCT03565991",
+    "title": "Javelin BRCA/ATM: Avelumab Plus Talazoparib in Patients With BRCA or ATM Mutant Solid Tumors",
+    "start": 2018,
+    "phase": "Phase 2",
+    "sponsor": "Industry",
+    "cancer": "Solid tumours, type not given",
+    "arms": 1,
+    "criteria": 26,
+    "years": 4.63,
+    "stopped": 1,
+    "risk": 0.277
+   },
+   {
+    "id": "NCT03529266",
+    "title": "Study of Porcine Fibrin Sealant in Preventing Cervical Anastomotic Leakage for Esophageal or Junctional Carcinoma.",
+    "start": 2018,
+    "phase": "Phase 2",
+    "sponsor": "Universities, hospitals and other",
+    "cancer": "Stomach and oesophagus",
+    "arms": 1,
+    "criteria": 15,
+    "years": 3.23,
+    "stopped": 0,
+    "risk": 0.2567
+   }
+  ]
+ ],
+ "model_right": 23,
+ "left_out": 0
+}

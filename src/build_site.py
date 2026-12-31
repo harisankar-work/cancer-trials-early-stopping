@@ -53,7 +53,9 @@ def page_data(quality, test, reasons):
                         for c in ("all", "industry", "universities")},
             "levels": levels, "overall": quality["share_stopped_early"], "testBase": test["test_base_rate"],
             "cube": [[*(lv.index(v) for lv, v in zip(levels, key)), int(n), int(k)]
-                     for key, n, k in cube.itertuples()], "risk": share_curve()}
+                     for key, n, k in cube.itertuples()], "risk": share_curve(),
+            "auc": test["models"][test["chosen"]]["roc_auc"]["value"],
+            "pairs": json.loads((REPORTS / "site_game.json").read_text(encoding="utf-8"))["pairs"]}
 
 
 def build():
@@ -193,6 +195,14 @@ document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-sc
 <details><summary>See the numbers for all stopped trials</summary>
 {bar_table("Share of stopped trials giving each reason", "Reason", reason_rows, "95% interval")}
 </details>
+</section>
+<section class="live" id="game">
+<h2>Can you beat the model?</h2>
+<p>One of these two real trials stopped early and the other was completed. Pick the one you think stopped. The model has picked too, from details in the registration.</p>
+<svg id="score" class="chart" role="img" aria-label="Score so far for you and the model."></svg>
+<div class="pair" id="pair"></div>
+<div class="row"><p id="game-text" role="status">Pair 1 of 10. Which one stopped early?</p><button id="next-pair" type="button" hidden>Next pair</button></div>
+<p class="note">Pairs come at random from the test trials, which the model never saw in training. The set of 40 is balanced so the model is right as often as it is over the full test data.</p>
 </section>
 <section>
 <h2>Can it be predicted at registration? Only weakly</h2>

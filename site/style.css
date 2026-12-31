@@ -65,6 +65,10 @@ input[type=range] { width: 100%; height: 32px; margin: 0; accent-color: var(--st
 [data-step="2"] .lane:not(.withdrawn), [data-step="3"] .lane:not(.picked) { opacity: .16; }
 .stage .lane.on { opacity: 1; }
 .lane.on .run { stroke-width: 5; opacity: 1; }
+/* The magnifier spreads lines apart around the pointer. */
+.lens .lane { transition: transform .14s ease-out; transition-delay: 0s !important; }
+.lens .lane line { transition-duration: .1s; }
+
 /* The clock: a trial takes its colour only once it is over. */
 .stage.timing .lane:not(.over) line, .stage.timing .lane:not(.over) circle { stroke: var(--ink); }
 .stage.timing .lane:not(.over) { opacity: .55; }
@@ -78,8 +82,8 @@ input[type=range] { width: 100%; height: 32px; margin: 0; accent-color: var(--st
 #lanes, #dots { grid-area: 1 / 1; transition: opacity .7s; }
 #dots { width: 100%; height: 100%; min-height: 0; opacity: 0; pointer-events: none; overflow: visible; }
 #dots g { transform: scale(3.2); transform-origin: 0 0; transition: transform 1.3s cubic-bezier(.2, .7, .2, 1); }
-#dots path { fill: none; stroke-linecap: round; animation: appear .7s; }
-@keyframes appear { from { opacity: 0; } }
+#dots path { fill: none; stroke-linecap: round; animation: gather .8s cubic-bezier(.2, .8, .2, 1) backwards; }
+@keyframes gather { from { opacity: 0; transform: translate(var(--x), var(--y)); } }
 #dots .d-stop { stroke: var(--stop); }
 #dots .d-done { stroke: var(--violet); }
 #dots .d-few { stroke: var(--ink); }
@@ -132,6 +136,29 @@ main > section { padding-top: clamp(64px, 11vh, 120px); }
 .riskier { max-width: 640px; margin-top: 20px; }
 .riskier label { font-weight: 600; }
 
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 18px 0; }
+.trial { background: var(--eosin); color: var(--ink); text-align: left; padding: 20px 22px 14px; display: flex; flex-direction: column; gap: 10px; border-radius: 6px; box-shadow: inset 0 0 0 2px transparent; transition: box-shadow .2s, transform .2s; }
+.trial:hover { background: var(--eosin); }
+.trial:not([aria-disabled]):hover { box-shadow: inset 0 0 0 2px var(--violet); transform: translateY(-3px); }
+.trial[aria-disabled] { cursor: default; }
+.trial.chosen { box-shadow: inset 0 0 0 3px var(--ink); }
+.trial strong { font: 600 1.2rem/1.3 var(--display); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: 3.9em; }
+.trial .facts { font-size: .95rem; line-height: 1.55; }
+.trial svg { width: 100%; height: 58px; margin-top: auto; overflow: visible; }
+.trial .path { stroke: var(--muted); stroke-width: 3; stroke-dasharray: 2 7; }
+.trial .life { stroke: var(--violet); stroke-width: 6; animation: draw 1.1s cubic-bezier(.3, .6, .3, 1) backwards; }
+.trial .cut { stroke: var(--violet); stroke-width: 5; animation: land .3s 1s backwards; }
+.trial.was-stopped .life, .trial.was-stopped .cut { stroke: var(--stop); }
+.trial .verdict { font-weight: 600; font-size: 15px; fill: var(--ink); animation: land .3s 1s backwards; }
+@keyframes draw { from { transform: scaleX(0); } }
+@keyframes land { from { opacity: 0; } }
+#game .row { justify-content: space-between; min-height: 76px; align-items: flex-start; }
+#game-text { font: 600 1.25rem/1.35 var(--display); margin: 0; }
+#next-pair { flex: none; scroll-margin-bottom: 24px; }
+#score .slot { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+#score .right { fill: var(--violet); stroke: var(--violet); animation: land .4s backwards; }
+#score .wrong { stroke: var(--stop); stroke-width: 3; fill: none; animation: land .4s backwards; }
+
 details { border-top: 1px solid var(--line); margin-top: 22px; }
 summary { cursor: pointer; padding: 12px 0; color: var(--violet); font-weight: 600; }
 table { width: 100%; border-collapse: collapse; margin: 8px 0 18px; font-size: .95rem; }
@@ -168,7 +195,11 @@ footer a { color: #fff; }
   .steps { padding: 0 20px; }
   .step { min-height: 62vh; justify-content: flex-start; padding-top: 20px; scroll-margin-top: 50vh; scroll-margin-top: 50svh; }
   .step:last-child { min-height: 60vh; }
-  .pictures { grid-template-columns: 1fr; }
+  .pictures, .pair { grid-template-columns: 1fr; gap: 14px; }
+  .trial { padding: 14px 16px 8px; gap: 6px; }
+  #game .row { flex-direction: column; min-height: 124px; }
+  .trial strong { font-size: 1.05rem; min-height: 0; -webkit-line-clamp: 3; }
+  .trial .facts { font-size: .88rem; }
   .picks label { grid-template-columns: 96px 1fr; }
   #theme { position: static; z-index: auto; padding: 7px 12px; font-size: .9rem; }
   .key { gap: 4px 12px; font-size: .82rem; }

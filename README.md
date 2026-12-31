@@ -70,7 +70,7 @@ python -m venv .venv
 
 This starts from the cleaned data in `data/processed` and gives the numbers above. It takes about three minutes after installing. Keep the `reports` folder: it holds the reason labels and the saved reference counts.
 
-To start from new data instead, run `src.download --refresh`, `src.clean` and `src.site_sample` first. The numbers will change.
+To start from new data instead, run `src.download --refresh`, `src.clean`, `src.site_sample` and `src.site_game` first. The numbers will change.
 
 - **Power BI report:** the commands above create it. Open `pbi/trials.pbip` and press Refresh. Pictures: [overview](site/images/overview.jpg), [reasons](site/images/reasons.jpg).
 - **One-page site:** [online](https://cancer-trials-early-stopping.vercel.app/), or open `site/index.html` in a browser.

@@ -47,9 +47,18 @@ function drawLanes() {
     el("text", { class: "group-name " + css, x: w - 8, y: size.top + row * size.gap, "text-anchor": "end" }, lanesSvg, text);
   place();
 }
+// The magnifier: lines within reach of the chosen one move apart, the rest stay put.
+let lens = false;
+function spread(y) {
+  if (!lens || current === null) return y;
+  const centre = (order.indexOf(current) + .5) * size.gap, edge = y < centre ? centre : T.length * size.gap - centre;
+  const reach = Math.min(95, size.gap * 18, edge), d = (y - centre) / reach;      // never past the first or last line
+  return Math.abs(d) >= 1 ? y : centre + reach * 5 * d / (4 * Math.abs(d) + 1);
+}
+function setLens(on) { lens = on; stage.classList.toggle("lens", on); place(); }
 function place() {
   order.forEach((i, row) => {
-    lanes[i].style.transform = `translateY(${size.top + (row + .5) * size.gap}px)`;
+    lanes[i].style.transform = `translateY(${size.top + spread((row + .5) * size.gap)}px)`;
     lanes[i].style.transitionDelay = row * 3 + "ms";
     lanes[i].classList.toggle("guessed", row < guess);
     lanes[i].classList.toggle("on", i === current);
@@ -58,6 +67,7 @@ function place() {
 function setStep(n) {
   if (n === step) return;
   if (n !== 1) setClock(null);
+  lens = false; stage.classList.remove("lens");
   step = n; stage.dataset.step = n; order = n ? grouped : shuffled; place();
   if (current !== null) show(current);
 }
@@ -77,14 +87,15 @@ function show(i) {
 }
 const pick = e => {
   const y = e.clientY - lanesSvg.getBoundingClientRect().top, row = Math.floor((y - size.top) / size.gap);
-  if (row >= 0 && row < T.length && order[row] !== current) show(order[row]);
+  if (row >= 0 && row < T.length && (order[row] !== current || !lens)) { show(order[row]); setLens(true); }
 };
+lanesSvg.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") setLens(false); });
 lanesSvg.addEventListener("pointermove", pick); lanesSvg.addEventListener("pointerdown", pick);
 const move = by => {
   // Move among the trials this step is about.
   const pool = order.filter(i => step === 2 ? T[i].status === "withdrawn" : step === 3 ? isPicked(T[i]) : true);
   const at = pool.indexOf(current);
-  show(pool[at < 0 ? 0 : (at + by + pool.length) % pool.length]);
+  show(pool[at < 0 ? 0 : (at + by + pool.length) % pool.length]); setLens(true);
 };
 $("#next").onclick = () => move(1); $("#previous").onclick = () => move(-1);
 const slider = $("#guess");
@@ -197,9 +208,16 @@ function drawDots(n, k) {
   // Under 30 trials the outcome is not coloured, because the share would mislead.
   const parts = n < 30 ? [["d-few", 0, n], ["d-rest", n, ALL]] : [["d-stop", 0, k], ["d-done", k, n], ["d-rest", n, ALL]];
   for (const [css, from, to] of parts) {
-    let d = "";
-    for (let i = from; i < to; i++) d += `M${((i % across + .5) * gap).toFixed(1)} ${((Math.floor(i / across) + .5) * gap).toFixed(1)}h0`;
-    if (d) el("path", { class: css, d, "stroke-width": (gap * .68).toFixed(2) }, g);
+    // One path per row, so rows can travel to their place one after another.
+    for (let i = from; i < to;) {
+      const row = Math.floor(i / across), end = Math.min(to, (row + 1) * across);
+      let d = "";
+      for (; i < end; i++) d += `M${((i % across + .5) * gap).toFixed(1)} ${((row + .5) * gap).toFixed(1)}h0`;
+      const path = el("path", { class: css, d, "stroke-width": (gap * .68).toFixed(2) }, g);
+      path.style.setProperty("--x", (row % 2 ? 1 : -1) * w * .12 + "px");
+      path.style.setProperty("--y", (css === "d-rest" ? -.15 : .45) * h + "px");
+      path.style.animationDelay = row * 4 + "ms";
+    }
   }
 }
 
@@ -244,7 +262,69 @@ $("#surprise").onclick = () => {
 };
 $("#clear").onclick = () => { selects.forEach(s => s.value = ""); drawGroup(); };
 
-/* 4. Riskiest trials first */
+/* 4. You against the model. The model picks whichever trial it gave the higher risk. */
+const ROUND = 10, scoreSvg = $("#score"), pairBox = $("#pair"), nextPair = $("#next-pair");
+let round = 0, answers = [], opened = false;
+const people = ["You", "Model"], tally = k => answers.filter(a => a[k]).length;
+function drawScore() {
+  const w = scoreSvg.clientWidth, r = Math.min(13, (w - 130) / ROUND / 2.6), x = i => 78 + (i + .5) * (w - 130) / ROUND;
+  clear(scoreSvg, w, 84);
+  people.forEach((name, k) => {
+    const y = 20 + k * 42;
+    el("text", { class: "strong", x: 0, y: y + 5, style: "font-size:16px" }, scoreSvg, name);
+    for (let i = 0; i < ROUND; i++) {
+      const a = answers[i], cx = x(i);
+      if (!a) el("circle", { class: "slot", cx, cy: y, r }, scoreSvg);
+      else if (a[k]) el("circle", { class: "right", cx, cy: y, r }, scoreSvg);
+      else el("path", { class: "wrong", d: `M${cx - r * .7} ${y - r * .7}l${r * 1.4} ${r * 1.4}m0 ${-r * 1.4}l${-r * 1.4} ${r * 1.4}` }, scoreSvg);
+    }
+    el("text", { class: "strong", x: w, y: y + 6, "text-anchor": "end", style: "font-size:18px" }, scoreSvg, tally(k));
+  });
+}
+function drawPair() {
+  const pair = D.pairs[round % D.pairs.length];
+  pairBox.replaceChildren(...pair.map((t, i) => {
+    const b = document.createElement("button"), title = document.createElement("strong"), facts = document.createElement("span");
+    b.type = "button"; b.className = "trial"; title.textContent = t.title; facts.className = "facts";
+    facts.textContent = [`${t.phase}, started ${t.start}.`, `Run by: ${t.sponsor.toLowerCase()}.`, `Cancer type: ${t.cancer.toLowerCase()}.`,
+      (t.arms ? `${t.arms} ${t.arms === 1 ? "group" : "groups"} of patients planned, ` : "") + `${t.criteria} entry rules.`].join(" ");
+    b.append(title, facts); const svg = el("svg", { "aria-hidden": "true" }, b);
+    el("line", { class: "path", x1: 2, x2: "100%", y1: 16, y2: 16 }, svg);
+    b.onclick = () => answer(i);
+    return b;
+  }));
+  $("#game-text").textContent = `Pair ${answers.length + 1} of ${ROUND}. Which one stopped early?`;
+  nextPair.hidden = true; opened = false;
+}
+function answer(i) {
+  if (opened) return;
+  opened = true;
+  const pair = D.pairs[round % D.pairs.length], model = pair[0].risk > pair[1].risk ? 0 : 1;
+  const you = pair[i].stopped === 1, it = pair[model].stopped === 1, long = Math.max(pair[0].years, pair[1].years, 1);
+  [...pairBox.children].forEach((b, k) => {
+    const t = pair[k], svg = b.querySelector("svg"), w = svg.clientWidth, x = Math.max(3, t.years / long * (w - 6));
+    b.setAttribute("aria-disabled", "true"); b.classList.toggle("chosen", k === i); b.classList.toggle("was-stopped", t.stopped === 1);
+    el("line", { class: "life", x1: 0, x2: x, y1: 16, y2: 16 }, svg);
+    if (t.stopped) el("line", { class: "cut", x1: x, x2: x, y1: 4, y2: 28 }, svg);
+    el("text", { class: "verdict", x: 0, y: 50 }, svg, !t.stopped ? `Completed after ${t.years.toFixed(1)} years` : t.years ? `Stopped early after ${t.years.toFixed(1)} years` : "Withdrawn before anyone joined");
+  });
+  answers.push([you, it]); round++; drawScore();
+  const line = you && it ? "You were both right." : you ? "You were right. The model picked the other one." : it ? "The model was right this time." : "Neither of you got it.";
+  const done = answers.length === ROUND;
+  $("#game-text").textContent = !done ? line
+    : `${line} Final score: you ${tally(0)}, model ${tally(1)}. Over all such pairs in the test data the model picks right ${pct(D.auc)} of the time. Guessing gets 50%.`;
+  nextPair.textContent = done ? "Play again" : "Next pair"; nextPair.hidden = false; nextPair.focus({ preventScroll: true });
+  nextPair.scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" });
+}
+nextPair.onclick = () => {
+  if (answers.length === ROUND) { answers = []; drawScore(); }
+  drawPair(); pairBox.firstChild.focus({ preventScroll: true });
+  pairBox.scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" });
+};
+round = Math.floor(Math.random() * D.pairs.length);
+drawPair();
+
+/* 5. Riskiest trials first */
 const riskSvg = $("#risk"), risk = $("#risk-slider");
 function drawRisk() {
   const w = riskSvg.clientWidth, h = 280, at = +risk.value, x = v => 44 + (v - 5) / 95 * (w - 60), y = v => 244 - (v - .3) / .25 * 220;
@@ -289,7 +369,7 @@ let width = 0, height = 0;
 function drawAll() {
   const w = lanesSvg.clientWidth, h = lanesSvg.clientHeight;
   if (w !== width || Math.abs(h - height) > 1) { width = w; height = h; drawLanes(); if (clock !== null) setClock(clock); }
-  drawReasons(); drawGroup(); drawRisk(); onScroll();
+  drawReasons(); drawGroup(); drawScore(); drawRisk(); onScroll();
 }
 drawAll();
 addEventListener("resize", drawAll);

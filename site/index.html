@@ -109,6 +109,14 @@ document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-sc
 </tbody></table>
 </details>
 </section>
+<section class="live" id="game">
+<h2>Can you beat the model?</h2>
+<p>One of these two real trials stopped early and the other was completed. Pick the one you think stopped. The model has picked too, from details in the registration.</p>
+<svg id="score" class="chart" role="img" aria-label="Score so far for you and the model."></svg>
+<div class="pair" id="pair"></div>
+<div class="row"><p id="game-text" role="status">Pair 1 of 10. Which one stopped early?</p><button id="next-pair" type="button" hidden>Next pair</button></div>
+<p class="note">Pairs come at random from the test trials, which the model never saw in training. The set of 40 is balanced so the model is right as often as it is over the full test data.</p>
+</section>
 <section>
 <h2>Can it be predicted at registration? Only weakly</h2>
 <p>A model ranked 3,298 later trials by risk, using only details known when each was registered. Among the riskiest 10%, 48.5% stopped early, against 38.1% of all test trials.</p>
